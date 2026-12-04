@@ -116,6 +116,7 @@ textarea{min-height:110px;resize:vertical}
 .closed{background:var(--surface);border-radius:14px;padding:16px;box-shadow:inset 0 0 0 1.5px var(--accent)}
 
 /* Story */
+.story-portrait{margin:4px 0 8px;max-width:440px}
 .story-portrait img{border-radius:22px;width:100%;max-height:640px;object-fit:cover;object-position:50% 22%}
 .prose{max-width:66ch;display:grid;gap:16px;font-size:1.06rem}
 .prose h2{margin-top:18px}
