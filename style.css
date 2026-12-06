@@ -97,8 +97,11 @@ textarea{min-height:110px;resize:vertical}
 .inline-form input{flex:1 1 220px}
 .formnote{font-size:.88rem;color:var(--muted)}
 .formmsg{border-radius:12px;padding:14px 16px;margin:0}
-.formmsg.ok{background:var(--panel)}
-.formmsg.err{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--surface)}
+.formmsg.ok{background:var(--panel);color:var(--ink)}
+.formmsg.err{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--surface);color:var(--ink)}
+.feature .btn.ghost{background:transparent;color:var(--on-accent);box-shadow:inset 0 0 0 1.5px var(--on-accent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#stay-close{scroll-margin-top:16px}
 
 /* Thanksgiving */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

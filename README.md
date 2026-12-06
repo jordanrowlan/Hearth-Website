@@ -13,9 +13,10 @@ Hearth Kitchen Co., LLC is owned and run by Chef Jordan Rowlan in Broken Arrow, 
 
 | Page | File | What it does |
 |---|---|---|
-| Home | `index.html` | Jordan's portrait, Hearth's services, and the Thanksgiving pre-order banner |
+| Home | `index.html` | Jordan's portrait, Hearth's services, the holiday banner, the wellness shots waitlist and the email sign-up |
 | My Story | `story.html` | Jordan's story: *"Food has always meant family to me."* |
-| Thanksgiving | `thanksgiving.html` | Thanksgiving 2026 menu with a cart and secure Stripe checkout |
+| Holiday Orders | `holiday.html` | The current holiday (Christmas pre-orders coming soon) with the email sign-up |
+| Thanksgiving | `thanksgiving.html` | Thanksgiving 2026 page, still live but no longer in the menu |
 | Find Your Plan | `quiz.html` | A short quiz that builds a personal meal prep plan with prices, and sends it to Jordan |
 | Kitchen Reset Checklist | `checklist.html` | Not in the menu. Jordan sends new clients the link before their reset visit |
 | Contact | `contact.html` | Inquiry form for meal prep, events and wellness shots |

@@ -14,7 +14,7 @@ SPRIG = ('<svg class="sprig" viewBox="0 0 200 40" aria-hidden="true" fill="none"
          '<path d="M110 20c-4-11 5-15 12-12-3 8-7 11-12 12z"/><path d="M140 20c7-8 16-6 19 0-8 3-14 3-19 0z"/><path d="M68 21c-5 9-12 10-17 5 6-4 11-5 17-5z"/>'
          '<path d="M126 21c4 9 12 11 17 6-6-4-11-6-17-6z"/><circle cx="170" cy="19" r="3"/><circle cx="30" cy="22" r="2.5"/></svg>')
 
-NAV = [("index.html", "Home"), ("story.html", "My Story"), ("quiz.html", "Find Your Plan"), ("thanksgiving.html", "Thanksgiving"), ("contact.html", "Contact"), ("pay.html", "Pay Invoice")]
+NAV = [("index.html", "Home"), ("story.html", "My Story"), ("quiz.html", "Find Your Plan"), ("holiday.html", "Holiday Orders"), ("contact.html", "Contact"), ("pay.html", "Pay Invoice")]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">')
 LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Hearth Kitchen Co.",'
@@ -26,7 +26,7 @@ LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@typ
 def page(fname, title, desc, body, current, extra_js=""):
     cur = ' aria-current="page"'
     nav = "".join('<li><a href="%s"%s>%s</a></li>' % (h, cur if h == current else "", t) for h, t in NAV)
-    ANNOUNCE = '<a class="announce" href="thanksgiving.html"><b>Thanksgiving pre-orders are open!</b> Order by Nov 14 &middot; See the menu &rarr;</a>\n' if fname == "index.html" else ""
+    ANNOUNCE = '<a class="announce" href="#stay-close"><b>Christmas menu coming soon</b> &mdash; delivered Wed, Dec 23. Get on the list &rarr;</a>\n' if fname == "index.html" else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
