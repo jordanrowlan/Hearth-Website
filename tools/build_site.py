@@ -106,7 +106,7 @@ home = f'''
   </div>
   <div class="offer">
     <article class="card stack"><h3>Weekly meal prep</h3><p>Meals made in your kitchen, waiting in your fridge, labeled and ready, with a fresh wellness shot to start each morning bright.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
-    <article class="card stack"><h3>Kitchen Reset</h3><p>Where every Hearth home begins: a fresh start for your pantry and fridge, with glass containers to keep.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
+    <article class="card stack"><h3>Kitchen Reset &middot; $575</h3><p>Where every Hearth home begins: about four hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers to keep, sized to your household.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
     <article class="card stack"><h3>Dinners and gatherings</h3><p>Menus from around the world, built around your celebration.</p><p><a href="contact.html">Ask about it</a></p></article>
   </div>
   <div class="stack" style="text-align:center;justify-items:center;margin-top:28px">
