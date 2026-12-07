@@ -24,10 +24,10 @@
   <div class="label">Holiday Orders</div>
   <h1>Classic Christmas Dinner</h1>
   <p class="tagline" style="margin-top:-6px">Everything done, just reheat.</p>
-  <p class="lede"><span data-x="orderByLine">Order by Saturday, December 12</span> &middot; Delivered <span data-x="deliveryText">Wednesday, December 23</span> across Tulsa Metro &middot; <span data-x="deliveryNote">Free delivery</span> &middot; Limited to <span data-x="dinnerLimit">12</span> dinners</p>
+  <p class="lede"><span data-x="orderByLine">Order by Saturday, December 12</span> &middot; Delivered <span data-x="deliveryText">Wednesday, December 23</span> &middot; Free delivery within the Tulsa Metro &middot; Limited to <span data-x="dinnerLimit">12</span> dinners</p>
   <div id="circlebanner" class="circle" hidden><b>Welcome, Inner Circle!</b> <span data-circle-label>Inner Circle 10% off</span> is applied to everything you add. You'll see your savings in your order total.</div>
   <div id="soldout" class="closed" hidden><b>Christmas dinners are sold out &mdash; thank you!</b> <a href="#stay-close">Join the list for New Year's.</a></div>
-  <div id="almostfull" class="circle" hidden><b>Only <span id="leftcount">a few</span> left!</b> Christmas dinners are limited, so order soon.</div>
+  <div id="almostfull" class="circle" hidden><b>Almost sold out!</b> Christmas dinners are limited, so order soon.</div>
   <form id="zipform" class="panel stack" style="gap:10px;padding:20px" novalidate>
     <label for="zip" style="font-size:1rem">Check that I deliver to you
       <span class="formnote" style="font-weight:400">I deliver across the Tulsa Metro area. Enter your delivery ZIP code to start your order.</span>
@@ -147,7 +147,7 @@
   function say(t){err.hidden=!t;err.textContent=t||"";}
   function setQty(k,q){
     q=Math.max(0,Math.min(20,q));
-    if(isDinner[k]&&q>(cart[k]||0)&&dinners()+1>left){say(left>0?"Only "+left+(left===1?" dinner":" dinners")+" left, so that's the most I can take.":"Christmas dinners are sold out.");return;}
+    if(isDinner[k]&&q>(cart[k]||0)&&dinners()+1>left){say("That's the most dinners I can take in one order.");return;}
     if(!isDinner[k]&&q>(cart[k]||0)&&!dinners()){say("Please add a Christmas dinner first. Sweets are add-ons to a dinner.");return;}
     if(q)cart[k]=q;else delete cart[k];
     save();say("");draw();
@@ -216,10 +216,8 @@
   // ---------- how many dinners are left ----------
   if(!closed){
     fetch(API+"/christmas/capacity").then(function(r){return r.json();}).then(function(d){
-      if(typeof d.left!=="number")return;
-      left=d.left;
-      if(d.soldOut||d.closed||left<=0){closeOrders();return;}
-      if(left<=3){document.getElementById("leftcount").textContent=left+(left===1?" dinner":" dinners");document.getElementById("almostfull").hidden=false;}
+      if(d.soldOut||d.closed){closeOrders();return;}
+      if(d.almostFull){document.getElementById("almostfull").hidden=false;}
     }).catch(function(){});
   }
   if(closed) closeOrders();
