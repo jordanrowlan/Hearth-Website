@@ -507,7 +507,7 @@ function render() {
     var p = TIERS[state.plan], preps = p.preps + (thirdPrep() ? 1 : 0);
     h += progress() + '<h1>Which days work best for your prep ' + (preps > 1 ? 'days' : 'day') + '?</h1>' +
       '<p class="lede">I prep Tuesday through Saturday. Tap the days in order, starting with the one that works best, and leave out any that don’t work. ' +
-      (preps === 1 ? 'Your Milkmaid visit comes a few days after prep day: I drop off a fresh batch of wellness shots and take your empty glass bottles home to wash and refill.' : 'Your plan has ' + preps + ' prep days a week, spaced 3 to 4 days apart' + (preps > 2 ? ' where possible' : '') + ', so I’ll pair your favorite days.') + '</p>' +
+      (preps === 1 ? 'Your plan has one prep day a week, so your first choice is the one I’ll aim for.' : 'Your plan has ' + preps + ' prep days a week, spaced 3 to 4 days apart' + (preps > 2 ? ' where possible' : '') + ', so I’ll pair your favorite days.') + '</p>' +
       '<div class="days" role="group" aria-label="Prep day preferences">';
     WEEK.forEach(function (d) {
       var r = state.days.indexOf(d);
@@ -515,7 +515,6 @@ function render() {
     });
     h += '</div>' + (state.days.length && state.days.length < preps ? '<p class="warn">Please choose at least ' + preps + ' days so I can space your prep days apart.</p>' : '') + (state.days.length ? '<p class="note">Your order: ' + esc(state.days.map(function (d, i) { return (i + 1) + '. ' + d; }).join('   ')) + '. Tap a day again to remove it.</p>' : '') + nav(state.days.length >= preps);
   } else if (step === 'access') {
-    var taste = state.plan === 'taste';
     h += progress() + '<h1>How will I get into your kitchen?</h1>' +
       '<p class="lede">I’ll send you a two-hour arrival window before every visit. Please don’t share any codes here; we’ll set those up privately on our welcome call.</p>' +
       '<div class="options" role="group" aria-label="Home access">' +
@@ -524,12 +523,9 @@ function render() {
       opt('access', 'key', 'A key or lockbox', 'We’ll arrange it on our call') +
       opt('access', 'later', 'I’m not sure yet', 'We’ll figure it out together') +
       '</div>' +
-      (taste ? '<h2>Where should your Milkmaid delivery go?</h2><p class="lede">Like the milkman of old: midweek, I drop off fresh-pressed wellness shots in glass bottles and carry your empties home to wash and refill. Shots are at their best for 3 to 4 days, so this keeps yours fresh all week.</p><div class="options" role="group" aria-label="Milkmaid delivery">' +
-        opt('drop', 'fridge', 'Straight into my fridge', 'Fresh shots in, empty glass out') +
-        opt('drop', 'cooler', 'A cooler by the door', 'Leave the empties in the cooler for me') + '</div>' : '') +
       '<h2>Any pets at home?</h2><div class="chips" role="group" aria-label="Pets">' + opt('pets', 'yes', 'Yes', '') + opt('pets', 'no', 'No', '') + '</div>' +
       '<div class="field"><label for="accessNote">Anything else about getting in? Parking, gate, which door, pet names.</label><textarea id="accessNote" placeholder="For example: park in the driveway, use the side door, our dog Rosie is friendly">' + esc(state.accessNote) + '</textarea></div>' +
-      nav(!!state.access && (!taste || !!state.drop) && !!state.pets, true);
+      nav(!!state.access && !!state.pets, true);
   } else {
     h += resultHTML();
   }
@@ -595,11 +591,11 @@ function rhythmHTML() {
   if (p.preps === 1) {
     items.push(['Prep day' + (d0 ? ', ideally ' + d0 : ''), stack]);
     items.push(['Every morning', 'A fresh wellness shot ' + (n === 1 ? 'for you.' : 'for everyone.')]);
-    items.push(['Midweek', 'Your Milkmaid visit. Fresh-pressed shots are at their best for 3 to 4 days, so I bring a new batch and carry your empty glass home to wash and refill.' + (state.bread ? ' I’ll also feed your sourdough mother and set next week’s dough to rest.' : '')]);
+    if (state.bread) items.push(['Midweek', 'I stop by to feed your sourdough mother and set next week’s dough to rest.']);
   } else {
     items.push(['First prep day' + (d0 ? ', ideally ' + d0 : ''), stack]);
     items.push(['Every morning', 'A fresh wellness shot ' + (n === 1 ? 'for you.' : 'for everyone.')]);
-    items.push(['Second prep day' + (d1 ? ', ideally ' + d1 : ', 3 to 4 days later'), 'Fresh meals for the rest of your week, plus your Milkmaid swap: a new batch of shots in, empty glass out.' + (state.bread ? ' I’ll also feed your sourdough mother.' : '')]);
+    items.push(['Second prep day' + (d1 ? ', ideally ' + d1 : ', 3 to 4 days later'), 'Fresh meals for the rest of your week.' + (state.bread ? ' I’ll also feed your sourdough mother.' : '')]);
     if (thirdPrep()) items.push(['Third prep day', 'A smaller batch so everything fits comfortably in your fridge.']);
   }
   if (state.sweet) items.push(['End of the week', 'A little something sweet, homemade for you' + treatNote() + '.']);
@@ -631,7 +627,6 @@ function sharedHTML() {
   var AC = { home: 'Someone will be home', code: 'Door or garage code, shared on our call', key: 'Key or lockbox, arranged on our call', later: 'We’ll decide together on our call' };
   if (state.days.length) g2.push(['Best prep days', state.days.map(function (d, i) { return (i + 1) + '. ' + d; }).join(', ')]);
   if (state.access) g2.push(['Getting in', AC[state.access]]);
-  if (state.plan === 'taste' && state.drop) g2.push(['Milkmaid delivery', state.drop === 'cooler' ? 'Cooler by the door' : 'Straight into the fridge']);
   if (state.pets) g2.push(['Pets', state.pets === 'yes' ? 'Yes' : 'No']);
   if (state.accessNote.trim()) g2.push(['Notes', state.accessNote.trim()]);
   return '<h2>What you shared with me</h2><div class="shared">' + [g1, g2].filter(function (g) { return g.length; }).map(function (g) {
@@ -661,7 +656,7 @@ function resetHTML() {
     ['The day of your reset, in your home', [
       ['We sit down together', 'I learn each person’s favorites, dislikes, allergies and wellness goals, and write a family profile I cook from every week.'],
       ['A fridge, freezer and pantry refresh', 'I clear out what’s expired, wipe down the shelves, group what’s left so it’s easy to find, and make a Hearth shelf for your meals.'],
-      ['A wellness shot tasting', 'You’ll try your first shot, and I’ll show you the bottle swap: full bottles in, empty ones back with me.'],
+      ['A wellness shot tasting', 'You’ll try your first shot.'],
       ['Your first menu', 'We plan your first week together and put your first prep day on the calendar.']]],
     ['Yours to keep', [
       ['Your own glassware', glassLine() + '. Sized to your plan and your table.'],
@@ -750,7 +745,6 @@ function summaryText(forJordan) {
   if (state.days.length) L.push('Best prep days, in order: ' + state.days.join(', '));
   var AC = { home: 'Someone will be home', code: 'Door or garage code (get it on the call)', key: 'Key or lockbox (arrange on the call)', later: 'Not sure yet' };
   if (state.access) L.push('Getting in: ' + AC[state.access]);
-  if (state.plan === 'taste' && state.drop) L.push('Milkmaid drop: ' + (state.drop === 'cooler' ? 'cooler by the door' : 'straight into the fridge'));
   if (state.pets) L.push('Pets: ' + (state.pets === 'yes' ? 'yes' : 'no'));
   if (state.accessNote.trim()) L.push('Notes: ' + state.accessNote.trim());
   return L.join('\n');
