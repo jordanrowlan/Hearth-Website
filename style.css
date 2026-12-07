@@ -194,3 +194,4 @@ body.has-cart{padding-bottom:120px}
 .includes{margin:0;padding-left:20px;columns:2;column-gap:28px}
 @media (max-width:560px){.includes{columns:1}}
 .btn.add[disabled]{opacity:.45;cursor:not-allowed}
+.size-note{display:block;opacity:.75;font-size:.9rem;margin-top:2px}

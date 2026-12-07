@@ -32,11 +32,11 @@ var HEARTH = {
     mains: [
       { key: "ham", name: "Glazed Spiral Ham", sizes: [
         { key: "ham2", serves: "2", price: 95 },
-        { key: "ham8", serves: "6 to 8", price: 260 }
+        { key: "ham8", serves: "4 to 8", note: "Plenty of leftovers for smaller groups", price: 260 }
       ]},
       { key: "ribs", name: "Braised Short Ribs", sizes: [
         { key: "ribs2", serves: "2", price: 125 },
-        { key: "ribs8", serves: "6 to 8", price: 390 }
+        { key: "ribs8", serves: "4 to 8", note: "Plenty of leftovers for smaller groups", price: 390 }
       ]}
     ],
     includes: ["Potatoes au Gratin", "Caramelized Brussels Sprouts", "Winter Pear Salad", "Horseradish Cream Sauce", "Dinner Rolls", "Chocolate Fudge"],
