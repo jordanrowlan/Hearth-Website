@@ -83,6 +83,44 @@ var HEARTH = {
       { key: "fudge", name: "Chocolate Fudge", size: "1 lb", price: 18, allergen: "" },
       { key: "brittle", name: "Peanut Brittle", size: "1 lb", price: 16, allergen: "Contains peanuts" }
     ],
+    // Full LFFA labels for the home-made items, shown under "See what's in every dish".
+    // The section stays hidden until labelsReady is true. Before turning it on: replace every
+    // [CONFIRM] with the real recipe (heaviest first) and fill in freshStart.producer.regNo.
+    labelsReady: false,
+    labels: [
+      { name: "Potatoes au Gratin", storage: "Keep refrigerated. Reheat to 165°F.",
+        parts: [{ ingredients: "potatoes, heavy cream, gruyère cheese, milk, butter, onions, garlic, salt, thyme, black pepper, nutmeg [CONFIRM]" }],
+        contains: "Milk [+ Wheat if a flour roux is used]" },
+      { name: "Caramelized Brussels Sprouts", storage: "Keep refrigerated. Reheat to 165°F.",
+        parts: [{ ingredients: "Brussels sprouts, olive oil, balsamic vinegar, honey, salt, black pepper [CONFIRM order]" }],
+        contains: "" },
+      { name: "Winter Pear Salad", storage: "Keep refrigerated.", note: "Candied pecans and dressing are packed on the side.",
+        parts: [
+          { title: "Salad", ingredients: "mixed greens, pears, dried cranberries [CONFIRM the cranberries' list], goat cheese (pasteurized goat's milk, salt, cultures, enzymes) [CONFIRM from the package]" },
+          { title: "Candied pecans", ingredients: "pecans, sugar, butter, cinnamon, salt [CONFIRM]" },
+          { title: "Dressing", ingredients: "olive oil, apple cider vinegar, maple syrup, Dijon mustard (water, mustard seed, vinegar, salt), salt, pepper [CONFIRM]" }],
+        contains: "Tree nuts (pecans), Milk (goat's milk)" },
+      { name: "Horseradish Cream Sauce", storage: "Keep refrigerated.",
+        parts: [{ ingredients: "sour cream (cultured cream), egg-free mayonnaise ([CONFIRM: copy the sub-ingredients from the jar]), prepared horseradish (horseradish, vinegar, salt), lemon juice, chives, salt, black pepper" }],
+        contains: "Milk [+ Soy if the egg-free mayo lists soy]" },
+      { name: "Dinner Rolls", storage: "", 
+        parts: [{ ingredients: "wheat flour (enriched), milk, butter, eggs, sugar, yeast, salt [CONFIRM]" }],
+        contains: "Wheat, Milk, Eggs" },
+      { name: "Chocolate Fudge", storage: "",
+        parts: [{ ingredients: "sugar, sweetened condensed milk (milk, sugar), semi-sweet chocolate (sugar, chocolate liquor, cocoa butter, soy lecithin, vanilla), butter, vanilla extract, salt [CONFIRM from the chocolate package]" }],
+        contains: "Milk, Soy [CONFIRM]" },
+      { name: "Chocolate Almond Date Bites", storage: "",
+        parts: [{ ingredients: "dates, almonds, dark chocolate (chocolate liquor, sugar, cocoa butter, vanilla), pistachios, cocoa powder, sea salt [CONFIRM]" }],
+        contains: "Tree nuts (almonds, pistachios) [+ Milk/Soy per the chocolate label]" },
+      { name: "Peanut Brittle", storage: "",
+        parts: [{ ingredients: "sugar, peanuts, corn syrup, butter, baking soda, salt, vanilla extract [CONFIRM]" }],
+        contains: "Peanuts, Milk" }
+    ],
+    // Made at The Tulsa Kitchen (not home-made), so a short note rather than an LFFA label.
+    proteinNotes: [
+      { name: "Glazed Spiral Ham", text: "[CONFIRM: ham and glaze ingredients, and any allergens]" },
+      { name: "Braised Short Ribs", text: "Beef short ribs braised with red wine [CONFIRM: the rest of the braise, and any allergens]" }
+    ],
     allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. Please tell me about any allergies when you order."
   },
 

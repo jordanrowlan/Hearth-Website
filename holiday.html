@@ -56,6 +56,11 @@
     <div id="sweets"></div>
   </div>
   <p class="formnote" id="allergynote" style="margin-top:18px"></p>
+  <div id="dishlabels" class="stack" style="gap:10px;margin-top:22px;scroll-margin-top:16px" hidden>
+    <h3>See what's in every dish</h3>
+    <p class="hint" style="margin:0">The full label from each container. The sides and sweets are made in my home kitchen; the ham and short ribs are cooked at The Tulsa Kitchen.</p>
+    <div id="dishlabel-list" class="stack" style="gap:10px"></div>
+  </div>
 </section>
 
 <section class="stack" aria-labelledby="order" id="ordersec">
@@ -136,6 +141,20 @@
     return '<div class="item"><div><h3>'+esc(w.name)+'</h3><p class="size">'+esc(w.size)+(w.allergen?' &middot; '+esc(w.allergen):'')+'</p></div><div class="buy"><div class="price">$'+w.price+'</div><div class="qty" data-key="'+w.key+'"></div></div></div>';
   }).join("");
   document.getElementById("allergynote").textContent=X.allergyNote;
+  (function(){
+    if(!X.labelsReady||!X.labels)return;
+    var P=HEARTH.freshStart.producer;
+    var foot=P.business+" \u00b7 "+P.name+" \u00b7 "+P.phone+" \u00b7 "+(P.regNo?"ODAFF Reg. No. "+P.regNo:"[ODAFF registration number]")+"\n"+
+      "This product was produced in a facility that is exempt from government licensing and inspection.";
+    var blocks=X.labels.map(function(l){
+      var t=l.name+(l.note?"\n"+l.note:"")+"\n\n"+l.parts.map(function(p){return (p.title?p.title+": ":"Ingredients: ")+p.ingredients;}).join("\n")+
+        (l.contains?"\nContains: "+l.contains:"")+"\n\n"+foot+(l.storage?"\n"+l.storage:"");
+      return '<details class="label-card"><summary>'+esc(l.name)+'<span class="hint" style="margin-left:6px">See the full label</span></summary><p class="label-text">'+esc(t)+'</p></details>';
+    });
+    (X.proteinNotes||[]).forEach(function(n){blocks.push('<details class="label-card"><summary>'+esc(n.name)+'<span class="hint" style="margin-left:6px">Ingredients</span></summary><p class="label-text">'+esc(n.name+"\nMade at The Tulsa Kitchen.\n"+n.text)+'</p></details>');});
+    document.getElementById("dishlabel-list").innerHTML=blocks.join("");
+    document.getElementById("dishlabels").hidden=false;
+  })();
 
   var closed=new Date()>new Date(X.orderBy), zipOk=false, circle=null, circleInfo=null, left=X.dinnerLimit;
   var zf=document.getElementById("zipform"), zi=document.getElementById("zip"), zm=document.getElementById("zipmsg");
