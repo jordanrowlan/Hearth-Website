@@ -26,7 +26,7 @@ var HEARTH = {
       { key: "g100", label: "$100", price: 100, line: "Good toward any Hearth service" },
       { key: "g250", label: "$250", price: 250, line: "Good toward any Hearth service" },
       { key: "g500", label: "$500", price: 500, line: "Good toward any Hearth service" },
-      { key: "reset", label: "Kitchen Reset", price: 575, line: "One full Kitchen Reset, booked anytime. A $575 value." }
+      { key: "reset", label: "Kitchen Reset", price: 625, line: "One full Kitchen Reset, sales tax included, booked anytime." }
     ],
     resetWords: "About 4 hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers, sized to your household. A $575 value."
   },

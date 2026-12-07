@@ -76,7 +76,7 @@
   <ul class="plain-list">
     <li>Gift cards never expire.</li>
     <li>A dollar gift card is good toward meal prep, a Kitchen Reset, dinners, holiday menus and Fresh Start. It's used once, on one order or invoice.</li>
-    <li>A Kitchen Reset gift covers one full Kitchen Reset: <span id="resetwords"></span> They book it anytime by texting me.</li>
+    <li>A Kitchen Reset gift covers one full Kitchen Reset: <span id="resetwords"></span> Sales tax is included. They book it anytime by texting me.</li>
     <li>Questions? Text me at <a href="tel:+19189685002">918-968-5002</a>.</li>
   </ul>
 </section>
@@ -103,7 +103,7 @@
   var q=new URLSearchParams(location.search).get("gift"); if(q&&G.cards.some(function(c){return c.key===q;}))pick=q;
   $("giftopts").innerHTML=G.cards.map(function(c){
     return '<label class="gift-opt"><input type="radio" name="kind" value="'+c.key+'"'+(c.key===pick?' checked':'')+'><span class="go-amt">'+c.label+'</span>'+
-      '<span class="go-line">'+(c.key==="reset"?"$575 &middot; ":"")+c.line+'</span></label>';
+      '<span class="go-line">'+(c.key==="reset"?"$625 &middot; ":"")+c.line+'</span></label>';
   }).join("");
   function val(id){return $(id).value.replace(/\s+/g," ").trim();}
   function draw(){
@@ -114,9 +114,9 @@
     var reset=c.key==="reset";
     $("p-kicker").textContent=reset?"Hearth gift":"Hearth gift card";
     $("p-amt").textContent=c.label; $("p-amt").className="gp-amt"+(reset?" reset":"");
-    $("p-line").textContent=reset?G.resetWords:"Good toward meal prep, a Kitchen Reset, dinners and holiday menus";
+    $("p-line").textContent=reset?G.resetWords+" Sales tax included.":"Good toward meal prep, a Kitchen Reset, dinners and holiday menus";
     $("g-count").textContent=300-$("g-msg").value.length;
-    $("g-go").textContent="Continue to secure checkout ("+(reset?"$575":c.label)+")";
+    $("g-go").textContent="Continue to secure checkout ("+(reset?"$625":c.label)+")";
   }
   document.querySelectorAll('input[name=kind]').forEach(function(r){r.addEventListener("change",function(){pick=r.value;draw();});});
   ["g-to","g-from","g-msg"].forEach(function(id){$(id).addEventListener("input",draw);});
