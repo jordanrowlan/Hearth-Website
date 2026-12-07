@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gift Cards | Hearth Kitchen Co.</title>
+<meta name="description" content="Give a Hearth gift card for $100, $250 or $500, or a full Kitchen Reset. Emailed right after you pay. Never expires.">
+<meta name="theme-color" content="#914117">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="brand" href="index.html" aria-label="Hearth Kitchen Co. home"><svg viewBox="0 0 120 92" role="img" aria-label="Hearth"><g transform="translate(0,0) scale(.62) translate(36,0)"><path d="M60 4c6 9 15 15 15 27 0 9-7 15-15 15s-15-6-15-15c0-6 3-10 6-13 0 5 3 8 6 8-3-8 0-16 3-22z" fill="currentColor"/></g><text x="60" y="66" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="30" fill="currentColor">Hearth</text><line x1="30" y1="76" x2="90" y2="76" stroke="currentColor" stroke-width="1.4"/></svg></a>
+  <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="story.html">My Story</a></li><li><a href="quiz.html">Find Your Plan</a></li><li><a href="holiday.html">Holiday Orders</a></li><li><a href="contact.html">Contact</a></li><li><a href="pay.html">Pay Invoice</a></li></ul></nav>
+</header>
+<main id="main">
+
+<section class="stack" style="padding-top:12px">
+  <div class="label">Gift cards</div>
+  <h1>Give the gift of a Hearth kitchen</h1>
+  <p class="lede">A gift card for $100, $250 or $500, good toward any Hearth service, or a full Kitchen Reset. It's emailed to them right after you pay, with a copy to you, and it never expires.</p>
+</section>
+
+<section class="gift-layout">
+  <form id="giftform" class="panel stack" novalidate>
+    <fieldset class="gift-pick">
+      <legend><h2 class="h3">1. Choose a gift</h2></legend>
+      <div id="giftopts" class="gift-opts"></div>
+    </fieldset>
+
+    <h2 class="h3">2. Who is it for?</h2>
+    <div class="field"><label for="g-to">Their name</label><input id="g-to" name="toName" maxlength="60" autocomplete="off" required></div>
+    <div class="field"><label for="g-email">Their email</label><input id="g-email" name="toEmail" type="email" maxlength="200" autocomplete="off" required>
+      <small class="hint">I email the gift card here as soon as you pay.</small></div>
+    <div class="field"><label for="g-from">Your name</label><input id="g-from" name="fromName" maxlength="60" autocomplete="name" required></div>
+    <div class="field"><label for="g-msg">A message <span class="opt">(optional)</span></label><textarea id="g-msg" name="message" maxlength="300" rows="3"></textarea>
+      <small class="hint"><span id="g-count">300</span> characters left</small></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+
+    <p id="g-err" class="form-err" role="alert" hidden></p>
+    <button id="g-go" class="btn" type="submit">Continue to secure checkout</button>
+    <small class="hint">You'll pay by card, Apple Pay or Google Pay. Your receipt comes from Stripe, and your copy of the gift card comes from me.</small>
+  </form>
+
+  <aside class="gift-preview" aria-label="Gift card preview">
+    <div class="gp-email">
+      <div class="gp-head">
+        <svg width="26" height="34" viewBox="42 2 36 46" aria-hidden="true"><path d="M60 4c6 9 15 15 15 27 0 9-7 15-15 15s-15-6-15-15c0-6 3-10 6-13 0 5 3 8 6 8-3-8 0-16 3-22z" fill="#B8975A"/></svg>
+        <div class="gp-brand">Hearth Kitchen Co.</div>
+        <div class="gp-rule"></div>
+        <div class="gp-script">A gift for</div>
+        <div class="gp-name" id="p-to">Their name</div>
+        <div class="gp-from">with love from <span id="p-from">you</span></div>
+      </div>
+      <div class="gp-body">
+        <p class="gp-msg" id="p-msg" hidden></p>
+        <div class="gp-card"><div class="gp-frame">
+          <div class="gp-kicker" id="p-kicker">Hearth gift card</div>
+          <div class="gp-amt" id="p-amt">$250</div>
+          <div class="gp-line" id="p-line">Good toward meal prep, a Kitchen Reset, dinners and holiday menus</div>
+        </div></div>
+        <div class="gp-code"><div><div class="gp-codelabel">Gift code</div><div class="gp-codeval">HEARTH-GIFT-&middot;&middot;&middot;&middot;&middot;&middot;</div></div><span class="gp-pill">Never expires</span></div>
+      </div>
+    </div>
+    <p class="hint" style="text-align:center">A preview of the email they'll receive. They can print it at home too.</p>
+  </aside>
+</section>
+
+<section class="panel stack" style="margin-top:28px">
+  <h2 class="h3">Good to know</h2>
+  <ul class="plain-list">
+    <li>Gift cards never expire.</li>
+    <li>A dollar gift card is good toward meal prep, a Kitchen Reset, dinners, holiday menus and Fresh Start. It's used once, on one order or invoice.</li>
+    <li>A Kitchen Reset gift covers one full Kitchen Reset: <span id="resetwords"></span> They book it anytime by texting me.</li>
+    <li>Questions? Text me at <a href="tel:+19189685002">918-968-5002</a>.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="tagline">Nourishing your body starts with how you treat your food.</div>
+    <div>Serving the Tulsa Metro area</div>
+    <div><a href="mailto:jordansrowlan@gmail.com">jordansrowlan@gmail.com</a> &middot; <a href="tel:+19189685002">918-968-5002</a></div>
+    <div class="social" data-social></div>
+    <small><a href="pay.html">Pay an invoice</a> &middot; <a href="policies.html">Policies</a> &middot; &copy; <span data-year>2026</span> Hearth Kitchen Co., LLC</small>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script src="form.js"></script>
+<script>
+(function(){
+  var G=HEARTH.gifts, API=G.checkoutApi||"", pick="g250";
+  var $=function(id){return document.getElementById(id);};
+  $("resetwords").textContent=G.resetWords;
+  var q=new URLSearchParams(location.search).get("gift"); if(q&&G.cards.some(function(c){return c.key===q;}))pick=q;
+  $("giftopts").innerHTML=G.cards.map(function(c){
+    return '<label class="gift-opt"><input type="radio" name="kind" value="'+c.key+'"'+(c.key===pick?' checked':'')+'><span class="go-amt">'+c.label+'</span>'+
+      '<span class="go-line">'+(c.key==="reset"?"$575 &middot; ":"")+c.line+'</span></label>';
+  }).join("");
+  function val(id){return $(id).value.replace(/\s+/g," ").trim();}
+  function draw(){
+    var c=G.cards.filter(function(x){return x.key===pick;})[0];
+    $("p-to").textContent=val("g-to")||"Their name";
+    $("p-from").textContent=val("g-from")||"you";
+    var m=val("g-msg"); $("p-msg").hidden=!m; $("p-msg").textContent="“"+m+"”";
+    var reset=c.key==="reset";
+    $("p-kicker").textContent=reset?"Hearth gift":"Hearth gift card";
+    $("p-amt").textContent=c.label; $("p-amt").className="gp-amt"+(reset?" reset":"");
+    $("p-line").textContent=reset?G.resetWords:"Good toward meal prep, a Kitchen Reset, dinners and holiday menus";
+    $("g-count").textContent=300-$("g-msg").value.length;
+    $("g-go").textContent="Continue to secure checkout ("+(reset?"$575":c.label)+")";
+  }
+  document.querySelectorAll('input[name=kind]').forEach(function(r){r.addEventListener("change",function(){pick=r.value;draw();});});
+  ["g-to","g-from","g-msg"].forEach(function(id){$(id).addEventListener("input",draw);});
+  draw();
+  function err(t){$("g-err").textContent=t;$("g-err").hidden=!t;}
+  $("giftform").addEventListener("submit",function(e){
+    e.preventDefault(); err("");
+    var body={kind:pick,toName:val("g-to"),toEmail:$("g-email").value.trim(),fromName:val("g-from"),message:val("g-msg"),website:document.querySelector('input[name=website]').value};
+    if(!body.toName)return err("Please add their name.");
+    if(!/^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/i.test(body.toEmail))return err("Please check their email address.");
+    if(!body.fromName)return err("Please add your name, so they know who it's from.");
+    var b=$("g-go"); b.disabled=true; var old=b.textContent; b.textContent="Opening checkout…";
+    fetch(API+"/gift/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){return r.json();}).then(function(d){ if(d.url){location.href=d.url;return;} throw new Error(d.error||"Checkout couldn't start."); })
+      .catch(function(x){ err(x.message&&x.message!=="Failed to fetch"?x.message:"Checkout couldn't start. Please text me at 918-968-5002."); b.disabled=false; b.textContent=old; });
+  });
+})();
+</script>
+</body>
+</html>
