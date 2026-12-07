@@ -653,7 +653,7 @@ function resetHTML() {
   return '<div class="reset"><div class="reset-head"><h3>Your Kitchen Reset</h3><span class="reset-amt">' + money(resetFee()) + '<span>one time</span></span></div>' +
     '<p class="reset-lede">Everything we do to get your kitchen ready, so your first week feels easy.</p>' +
     items.map(function (g) { return '<h4>' + esc(g[0]) + '</h4><ul class="reset-list">' + g[1].map(function (i) { return '<li><strong>' + esc(i[0]) + '</strong><span>' + esc(i[1]) + '</span></li>'; }).join('') + '</ul>'; }).join('') +
-    '<p class="note">Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
+    '<p class="note">Plus Oklahoma sales tax. Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
 }
 function row(a, sub, amt, cls) { return '<div class="row' + (cls ? ' ' + cls : '') + '"><span>' + esc(a) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span><span class="amt">' + amt + '</span></div>'; }
 function resultHTML() {
@@ -669,7 +669,7 @@ function resultHTML() {
     sharedHTML() +
     '<h2>Your plan</h2>' +
     '<div class="allin"><span class="allin-num">About ' + money(svc + gw) + '</span><span class="allin-per">a week, all in</span>' +
-    '<p>That\u2019s ' + money(svc) + ' for my service, plus about ' + money(gw) + ' for your groceries at cost.</p></div>' +
+    '<p>That\u2019s ' + money(svc) + ' for my service, plus about ' + money(gw) + ' for your groceries at cost. Oklahoma sales tax is added to my service.</p></div>' +
     '<h3 class="when-h">What you pay, and when</h3><ol class="paywhen">' +
       '<li><span class="pw-when">Before we begin</span><span class="pw-what">Kitchen Reset, one time</span><span class="pw-amt">' + money(resetFee()) + '</span></li>' +
       '<li><span class="pw-when">Ahead of time</span><span class="pw-what">Your grocery fund, paid weekly or monthly (' + money(groceries()) + ' a month)</span><span class="pw-amt">about ' + money(gw) + ' / week</span></li>' +
