@@ -18,6 +18,38 @@ var HEARTH = {
   // Where the Contact form and email sign-up are sent (emailed to Jordan's Gmail).
   formsApi: "https://hearth-checkout.jordansrowlan.workers.dev/send-form",
 
+  // ---------------- CHRISTMAS 2026 ----------------
+  christmas: {
+    orderBy: "2026-12-12T23:59:59-06:00",   // orders close at the end of Saturday, Dec 12 (Central time)
+    orderByText: "Saturday, December 12",
+    deliveryText: "Wednesday, December 23",
+    deliveryNote: "Free delivery",          // shown on the page and at checkout
+    dinnerLimit: 12,                        // checkout closes after this many dinners are sold
+    // The checkout service that turns a cart into a Stripe checkout.
+    checkoutApi: "https://hearth-checkout.jordansrowlan.workers.dev",
+    // Prices here are what customers see. The checkout service has the same
+    // prices, so change both together (or ask Claude to).
+    mains: [
+      { key: "ham", name: "Glazed Spiral Ham", sizes: [
+        { key: "ham2", serves: 2, price: 95 },
+        { key: "ham4", serves: 4, price: 150 },
+        { key: "ham8", serves: 8, price: 260 }
+      ]},
+      { key: "ribs", name: "Braised Short Ribs", sizes: [
+        { key: "ribs2", serves: 2, price: 125 },
+        { key: "ribs4", serves: 4, price: 210 },
+        { key: "ribs8", serves: 8, price: 390 }
+      ]}
+    ],
+    includes: ["Potatoes au Gratin", "Caramelized Brussels Sprouts", "Winter Pear Salad", "Horseradish Cream Sauce", "Dinner Rolls", "Chocolate Fudge"],
+    sweets: [
+      { key: "datebites", name: "Chocolate Almond Date Bites", size: "One dozen", price: 30, allergen: "Contains tree nuts" },
+      { key: "fudge", name: "Chocolate Fudge", size: "1 lb", price: 18, allergen: "" },
+      { key: "brittle", name: "Peanut Brittle", size: "1 lb", price: 16, allergen: "Contains peanuts" }
+    ],
+    allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. Please tell me about any allergies when you order."
+  },
+
   thanksgiving: {
     orderBy: "2026-11-14T23:59:00-06:00",   // orders close (Central time)
     orderByText: "Saturday, Nov 14",

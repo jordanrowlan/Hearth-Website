@@ -22,8 +22,8 @@
 
 <section class="stack" style="padding-top:12px;max-width:640px">
   <div class="label">Order received</div>
-  <h1>Thank you for your Thanksgiving order!</h1>
-  <p class="lede">Your food will be delivered chilled on Wednesday, Nov 25. I'll text you a two-hour delivery window before Thanksgiving week, and your receipt is on its way to your email.</p>
+  <h1 id="ty-head">Thank you for your Thanksgiving order!</h1>
+  <p class="lede" id="ty-lede">Your food will be delivered chilled on Wednesday, Nov 25. I'll text you a two-hour delivery window before Thanksgiving week, and your receipt is on its way to your email.</p>
   <p>Questions or a change? Text or call me at 918-968-5002.</p>
   <p class="signoff" style="font-size:1.8rem">With love, Jordan</p>
   <p><a class="btn ghost" href="index.html">Back to Hearth Kitchen Co.</a></p>
@@ -43,5 +43,13 @@
 <script src="data.js"></script>
 <script src="site.js"></script>
 <script>try{localStorage.removeItem("hearthCart");localStorage.removeItem("hearthPlates")}catch(e){}</script>
+<script>
+if(new URLSearchParams(location.search).get("order")==="christmas"){
+  document.getElementById("ty-head").textContent="Thank you for your Christmas order!";
+  document.getElementById("ty-lede").textContent="Your Christmas dinner will be delivered chilled on Wednesday, December 23. I'll text you a two-hour delivery window before Dec 23, and your receipt is on its way to your email.";
+  document.title="Thank you | Hearth Kitchen Co.";
+  try{localStorage.removeItem("hearthXmasCart");}catch(e){}
+}
+</script>
 </body>
 </html>
