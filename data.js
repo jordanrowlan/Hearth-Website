@@ -119,7 +119,7 @@ var HEARTH = {
     ],
     // Made at The Tulsa Kitchen (not home-made), so a short note rather than an LFFA label.
     proteinNotes: [
-      { name: "Glazed Spiral Ham", text: "Spiral-cut ham from Sam's Club with a glaze of brown sugar, honey, butter, Dijon mustard, orange juice and cloves. Contains: Milk (butter)." },
+      { name: "Glazed Spiral Ham", text: "Store-bought spiral-cut ham with a glaze of brown sugar, honey, butter, Dijon mustard, orange juice and cloves. Contains: Milk (butter)." },
       { name: "Braised Short Ribs", text: "Beef short ribs braised with onions, carrots, celery, red wine, store-bought beef stock, tomato paste, shallots, garlic and bay leaf." }
     ],
     allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. The ham and beef stock are store-bought; ask me if you'd like to see their labels. Please tell me about any allergies when you order."
