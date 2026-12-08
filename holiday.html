@@ -29,16 +29,7 @@
   <div id="soldout" class="closed" hidden><b>Christmas dinners are sold out &mdash; thank you!</b> <a href="#stay-close">Join the list for New Year's.</a></div>
   <div id="almostfull" class="circle" hidden><b>Almost sold out!</b> Christmas dinners are limited, so order soon.</div>
   <div class="photo-row three"><figure><img src="images/herb-turkey.jpg" alt="Herb-roasted turkey carved into a pan with lemon and fresh rosemary." loading="lazy"></figure><figure><img src="images/thanksgiving-plates.jpg" alt="Holiday plates with turkey, rolls, stuffing and roasted carrots, packed to go." loading="lazy"></figure><figure><img src="images/date-bites.jpg" alt="Chocolate pistachio date bites." loading="lazy"></figure><p class="hint photo-note">Thank you for a wonderful Thanksgiving! A few favorites from this year's dinners.</p></div>
-  <form id="zipform" class="panel stack" style="gap:10px;padding:20px" novalidate>
-    <label for="zip" style="font-size:1rem">Check that I deliver to you
-      <span class="formnote" style="font-weight:400">I deliver across the Tulsa Metro area. Enter your delivery ZIP code to start your order.</span>
-    </label>
-    <div class="inline-form">
-      <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Delivery ZIP code" style="max-width:220px">
-      <button class="btn" type="submit">Check my ZIP</button>
-    </div>
-    <p id="zipmsg" role="status" hidden></p>
-  </form>
+  <p class="hint" style="margin:0">Free delivery across the Tulsa Metro on Wednesday, December 23. Choose your dinner below; I&rsquo;ll check your ZIP code at checkout.</p>
 </section>
 
 <section aria-labelledby="dinner" style="padding-top:8px">
@@ -57,11 +48,11 @@
     <div id="sweets"></div>
   </div>
   <p class="formnote" id="allergynote" style="margin-top:18px"></p>
-  <div id="dishlabels" class="stack" style="gap:10px;margin-top:22px;scroll-margin-top:16px" hidden>
-    <h3>See what's in every dish</h3>
+  <details id="dishlabels" class="dish-toggle" style="margin-top:22px;scroll-margin-top:16px" hidden>
+    <summary>See what&rsquo;s in every dish <span class="hint">Full labels and allergens</span></summary>
     <p class="hint" style="margin:0">The full label from each container. The sides and sweets are made in my home kitchen; the ham and short ribs are cooked at The Tulsa Kitchen.</p>
     <div id="dishlabel-list" class="stack" style="gap:10px"></div>
-  </div>
+  </details>
 </section>
 
 <section class="stack" aria-labelledby="order" id="ordersec">
@@ -96,6 +87,14 @@
 </section>
 
 <div id="cartbar" class="cartbar" hidden role="region" aria-label="Your order">
+  <form id="zipform" class="cb-zip" hidden novalidate>
+    <label for="zip">Your delivery ZIP code</label>
+    <div class="inline-form">
+      <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code">
+      <button class="btn" type="submit">Continue</button>
+    </div>
+    <p id="zipmsg" role="status" hidden></p>
+  </form>
   <div class="cb-in">
     <div class="cb-sum">
       <div><b id="cb-count">0 items</b> &middot; <span id="cb-sub">$0.00</span></div>
@@ -154,7 +153,7 @@
     });
     (X.proteinNotes||[]).forEach(function(n){blocks.push('<details class="label-card"><summary>'+esc(n.name)+'<span class="hint" style="margin-left:6px">Ingredients</span></summary><p class="label-text">'+esc(n.name+"\nMade at The Tulsa Kitchen.\n"+n.text)+'</p></details>');});
     document.getElementById("dishlabel-list").innerHTML=blocks.join("");
-    document.getElementById("dishlabels").hidden=false;
+    var dl=document.getElementById("dishlabels");dl.hidden=false;if(location.hash==="#dishlabels")dl.open=true;
   })();
 
   var closed=new Date()>new Date(X.orderBy), zipOk=false, circle=null, circleInfo=null, left=X.dinnerLimit;
@@ -204,17 +203,17 @@
     z=(z||"").replace(/\D/g,"").slice(0,5);
     if(z.length<5){zm.hidden=false;zm.className="formmsg err";zm.textContent="Please enter a 5-digit ZIP code.";zipOk=false;return;}
     zipOk=ZIPS.indexOf(z)!==-1; zm.hidden=false;
-    if(zipOk){zm.className="formmsg ok";zm.textContent="Good news, I deliver to "+z+"! Choose your dinner below.";try{localStorage.setItem("hearthZip",z)}catch(e){}}
+    if(zipOk){zm.className="formmsg ok";zm.textContent="Good news, I deliver to "+z+"!";try{localStorage.setItem("hearthZip",z)}catch(e){}}
     else{zm.className="formmsg err";zm.textContent="I'm so sorry, I only deliver within the Tulsa Metro area right now. Text me at 918-968-5002 and I'll see what I can do.";}
   }
-  zf.addEventListener("submit",function(e){e.preventDefault();check(zi.value);});
+  zf.addEventListener("submit",function(e){e.preventDefault();check(zi.value);if(zipOk){zf.hidden=true;go.click();}});
 
   // ---------- checkout ----------
   var go=document.getElementById("cb-go");
   go.addEventListener("click",function(){
     say("");
     if(!dinners()){say("Sweets need a Christmas dinner in your order. Add a dinner to check out.");return;}
-    if(!zipOk){zf.scrollIntoView({behavior:"smooth",block:"center"});zm.hidden=false;zm.className="formmsg err";zm.textContent="Please check your delivery ZIP code first.";zi.focus({preventScroll:true});return;}
+    if(!zipOk){zf.hidden=false;zi.focus();return;}
     go.disabled=true;go.textContent="One moment\u2026";
     fetch(API+"/christmas/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart,circle:circle||undefined})})
       .then(function(r){return r.json();})
@@ -246,7 +245,7 @@
     }).catch(function(){});
   }
   if(closed) closeOrders();
-  try{var saved=localStorage.getItem("hearthZip");if(saved&&!closed){zi.value=saved;check(saved);}}catch(e){}
+  try{var saved=localStorage.getItem("hearthZip");if(saved&&!closed){zi.value=saved;check(saved);zm.hidden=true;}}catch(e){}
   draw();
 })();
 </script>
