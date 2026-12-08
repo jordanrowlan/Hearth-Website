@@ -3,6 +3,12 @@
 (function () {
   var C = HEARTH.contact;
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // Seasonal swaps: [data-until="christmas"] shows until Christmas orders close, [data-after="christmas"] after.
+  if (window.HEARTH && HEARTH.christmas && HEARTH.christmas.orderBy) {
+    var xmasOver = new Date() > new Date(HEARTH.christmas.orderBy);
+    document.querySelectorAll('[data-until="christmas"]').forEach(function (el) { el.hidden = xmasOver; });
+    document.querySelectorAll('[data-after="christmas"]').forEach(function (el) { el.hidden = !xmasOver; });
+  }
 
   var social = document.querySelector("[data-social]");
   if (social) {
@@ -13,4 +19,23 @@
   }
 
   document.querySelectorAll("form[data-formspree]").forEach(function (f) { f.setAttribute("action", HEARTH.formsApi); });
+
+  // Phone menu: a Menu button that shows and hides the links (hidden on wide screens by CSS).
+  var head = document.querySelector(".site-head"), nav = head && head.querySelector(".site-nav");
+  if (head && nav) {
+    nav.id = nav.id || "site-nav";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "menu-btn";
+    btn.setAttribute("aria-controls", nav.id); btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';
+    head.insertBefore(btn, nav);
+    var set = function (open) {
+      head.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.querySelector("span").textContent = open ? "Close" : "Menu";
+      btn.querySelector("path").setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16");
+    };
+    btn.addEventListener("click", function () { set(!head.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { set(false); btn.focus(); } });
+  }
 })();

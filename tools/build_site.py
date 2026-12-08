@@ -14,7 +14,7 @@ SPRIG = ('<svg class="sprig" viewBox="0 0 200 40" aria-hidden="true" fill="none"
          '<path d="M110 20c-4-11 5-15 12-12-3 8-7 11-12 12z"/><path d="M140 20c7-8 16-6 19 0-8 3-14 3-19 0z"/><path d="M68 21c-5 9-12 10-17 5 6-4 11-5 17-5z"/>'
          '<path d="M126 21c4 9 12 11 17 6-6-4-11-6-17-6z"/><circle cx="170" cy="19" r="3"/><circle cx="30" cy="22" r="2.5"/></svg>')
 
-NAV = [("index.html", "Home"), ("story.html", "My Story"), ("quiz.html", "Find Your Plan"), ("holiday.html", "Holiday Orders"), ("contact.html", "Contact"), ("pay.html", "Pay Invoice")]
+NAV = [("index.html", "Home"), ("story.html", "My Story"), ("quiz.html", "Find Your Plan"), ("holiday.html", "Holiday Orders"), ("contact.html", "Get in touch"), ("pay.html", "Pay Invoice")]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">')
 LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Hearth Kitchen Co.",'
@@ -106,12 +106,54 @@ home = f'''
   </div>
   <div class="offer">
     <article class="card stack"><h3>Weekly meal prep</h3><p>Meals made in your kitchen, waiting in your fridge, labeled and ready, with a fresh wellness shot to start each morning bright.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
-    <article class="card stack"><h3>Kitchen Reset &middot; $575</h3><p>Where every Hearth home begins: about four hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers to keep, sized to your household. Plus sales tax.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
+    <article class="card stack"><h3>Kitchen Reset &middot; $625</h3><p>Where every Hearth home begins: about four hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers to keep, sized to your household. Sales tax included.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
     <article class="card stack"><h3>Dinners and gatherings</h3><p>Menus from around the world, built around your celebration.</p><p><a href="contact.html">Ask about it</a></p></article>
   </div>
-  <div class="stack" style="text-align:center;justify-items:center;margin-top:28px">
-    <p>A few gentle questions, and I'll put together a plan made for your home.</p>
-    <p><a class="btn" href="quiz.html">Find your Hearth plan</a></p>
+</section>
+
+<section aria-labelledby="real-food">
+  <div class="stack" style="text-align:center;justify-items:center;margin-bottom:20px">
+    <div class="label">From real Hearth kitchens</div>
+    <h2 id="real-food">Real food, ready in your fridge.</h2>
+  </div>
+  <div class="photo-strip">
+    <figure><img src="images/fridge-pastas.jpg" alt="Pasta and meatballs portioned in glass containers in a fridge." loading="lazy"></figure>
+    <figure><img src="images/counter-meals.jpg" alt="A week of labeled meals and wellness shots lined up on a kitchen counter." loading="lazy"></figure>
+    <figure><img src="images/egg-bites.jpg" alt="Vegetable egg bites stacked in a container." loading="lazy"></figure>
+    <figure><img src="images/breakfast-burritos.jpg" alt="Breakfast burritos cut in half to show the filling." loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how">
+  <div class="stack" style="text-align:center;justify-items:center">
+    <div class="label">How it works</div>
+    <h2 id="how">Three steps to a fridge full of real food.</h2>
+  </div>
+  <ol class="steps3">
+    <li><span class="num" aria-hidden="true">1</span><h3>Find your plan</h3><p>Answer a few gentle questions about your household, your week and your tastes. I'll put together a plan made for your home.</p></li>
+    <li><span class="num" aria-hidden="true">2</span><h3>Your Kitchen Reset</h3><p>One visit to get to know your family and ready your kitchen: we refresh your fridge, freezer and pantry, and plan your first menu together.</p></li>
+    <li><span class="num" aria-hidden="true">3</span><h3>Meals in your fridge, every week</h3><p>I shop and cook in your kitchen, then stack your meals in glass, labeled and ready to heat. Groceries are billed at cost.</p></li>
+  </ol>
+  <p style="text-align:center;margin-top:28px"><a class="btn" href="quiz.html">Find your Hearth plan</a></p>
+</section>
+
+<section class="split" aria-labelledby="in-your-kitchen">
+  <div class="split-img"><img src="images/jordan-cooking.jpg" alt="Chef Jordan in her black chef coat, waving while she chops vegetables in a client's kitchen." loading="lazy"></div>
+  <div class="stack">
+    <div class="label">In your kitchen</div>
+    <h2 id="in-your-kitchen">I cook where you live.</h2>
+    <p>I come to your home, shop for your groceries, and cook in your kitchen with your family's tastes in mind. When I leave, the counters are clean and the fridge is full.</p>
+    <div class="ctas"><a class="btn" href="story.html">Read my story</a></div>
+  </div>
+</section>
+
+<section class="split" aria-labelledby="gatherings">
+  <div class="split-img"><img src="images/herb-turkey.jpg" alt="Herb-roasted turkey carved into a pan with lemon and fresh rosemary." loading="lazy"></div>
+  <div class="stack">
+    <div class="label">Holidays and gatherings</div>
+    <h2 id="gatherings">The big meals, handled.</h2>
+    <p>Holiday dinners packed and ready to reheat, a turkey carved and dressed, a little something sweet for after. Tell me about your celebration and I'll build the menu around it.</p>
+    <div class="ctas"><a class="btn" href="holiday.html">Holiday orders</a><a class="btn ghost" href="contact.html">Plan a gathering</a></div>
   </div>
 </section>
 

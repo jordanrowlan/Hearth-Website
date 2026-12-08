@@ -194,10 +194,14 @@ input[type="date"] { font: inherit; color: var(--fg); background: var(--card); b
 .sitebar a { color: var(--muted); text-decoration: none; }
 .sitebar a:hover { color: var(--terra); text-decoration: underline; }
 .brand { text-decoration: none; }
+.quiz-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.quiz-photos figure{margin:0}
+.quiz-photos img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+@media (max-width:560px){.quiz-photos img{height:110px}}
 </style>
 </head>
 <body>
-<nav class="sitebar" aria-label="Hearth Kitchen Co."><a href="index.html">Home</a><a href="story.html">My Story</a><a href="holiday.html">Holiday Orders</a><a href="contact.html">Contact</a></nav>
+<nav class="sitebar" aria-label="Hearth Kitchen Co."><a href="index.html">Home</a><a href="story.html">My Story</a><a href="holiday.html">Holiday Orders</a><a href="contact.html">Get in touch</a></nav>
 
 <div class="wrap">
   <a class="brand" href="index.html" aria-label="Hearth Kitchen Co. home"><span class="name">Hearth</span><span class="co">KITCHEN CO.</span></a>
@@ -242,7 +246,7 @@ var LUNCH = { hot: 'Hot lunches to heat up', cold: 'Chilled lunches in divided c
 var WEEK = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 var ADD = { bread: 40, sweet: 35, little: 25, earth: 100, third: 100 };
 var SHOTS_PER_PERSON = 7;
-var RESET_PRICE = 575; // one flat Kitchen Reset price (Dec 2026)
+var RESET_PRICE = 625; // one flat Kitchen Reset price, sales tax included (Dec 2026)
 
 function fresh() {
   return { i: 0, name: '', family: '', birthday: '', email: '', phone: '', hp: '', sendStatus: '', sentSummary: '', season: null, plan: null, people: null, adults: 1, children: 0, ages: [],
@@ -372,6 +376,7 @@ function render() {
   if (step === 'name') {
     h += progress() + '<h1>Let’s start with you.</h1>' +
       '<p class="lede">A few gentle questions, and I’ll put together a plan made for your home.</p>' +
+      '<div class="photo-row short quiz-photos" aria-hidden="true"><figure><img src="images/fridge-pastas.jpg" alt=""></figure><figure><img src="images/wellness-shots.jpg" alt=""></figure></div>' +
       '<div class="field"><label for="firstName">Your first name</label><input id="firstName" type="text" autocomplete="given-name" value="' + esc(state.name) + '"></div>' +
       '<input type="text" id="hkWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" value="' + esc(state.hp) + '">' +
       '<div class="field"><label for="familyName">Your family name (optional)</label><input id="familyName" type="text" autocomplete="family-name" value="' + esc(state.family) + '"></div>' +
@@ -653,7 +658,7 @@ function resetHTML() {
   return '<div class="reset"><div class="reset-head"><h3>Your Kitchen Reset</h3><span class="reset-amt">' + money(resetFee()) + '<span>one time</span></span></div>' +
     '<p class="reset-lede">Everything we do to get your kitchen ready, so your first week feels easy.</p>' +
     items.map(function (g) { return '<h4>' + esc(g[0]) + '</h4><ul class="reset-list">' + g[1].map(function (i) { return '<li><strong>' + esc(i[0]) + '</strong><span>' + esc(i[1]) + '</span></li>'; }).join('') + '</ul>'; }).join('') +
-    '<p class="note">Plus Oklahoma sales tax. Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
+    '<p class="note">Sales tax included. Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
 }
 function row(a, sub, amt, cls) { return '<div class="row' + (cls ? ' ' + cls : '') + '"><span>' + esc(a) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span><span class="amt">' + amt + '</span></div>'; }
 function resultHTML() {

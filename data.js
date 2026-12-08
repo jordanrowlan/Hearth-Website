@@ -10,9 +10,9 @@ var HEARTH = {
     phone: "918-968-5002",
     email: "jordansrowlan@gmail.com",
     area: "Tulsa Metro area",
-    // Leave "" until the handles are decided, and the links stay hidden.
-    tiktok: "",
-    instagram: ""
+    // Social handles (no @). Leave "" to hide a link.
+    tiktok: "hearthkitchenco",
+    instagram: "hearthkitchenco"
   },
 
   // Where the Contact form and email sign-up are sent (emailed to Jordan's Gmail).
@@ -28,7 +28,7 @@ var HEARTH = {
       { key: "g500", label: "$500", price: 500, line: "Good toward any Hearth service" },
       { key: "reset", label: "Kitchen Reset", price: 625, line: "One full Kitchen Reset, sales tax included, booked anytime." }
     ],
-    resetWords: "About 4 hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers, sized to your household. A $575 value."
+    resetWords: "About 4 hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers, sized to your household."
   },
 
   // ---------------- FRESH START (January 2027) ----------------
