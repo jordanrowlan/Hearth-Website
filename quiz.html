@@ -246,7 +246,7 @@ var LUNCH = { hot: 'Hot lunches to heat up', cold: 'Chilled lunches in divided c
 var WEEK = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 var ADD = { bread: 40, sweet: 35, little: 25, earth: 100, third: 100 };
 var SHOTS_PER_PERSON = 7;
-var RESET_PRICE = 575; // one flat Kitchen Reset price (Dec 2026)
+var RESET_PRICE = 625; // one flat Kitchen Reset price, sales tax included (Dec 2026)
 
 function fresh() {
   return { i: 0, name: '', family: '', birthday: '', email: '', phone: '', hp: '', sendStatus: '', sentSummary: '', season: null, plan: null, people: null, adults: 1, children: 0, ages: [],
@@ -658,7 +658,7 @@ function resetHTML() {
   return '<div class="reset"><div class="reset-head"><h3>Your Kitchen Reset</h3><span class="reset-amt">' + money(resetFee()) + '<span>one time</span></span></div>' +
     '<p class="reset-lede">Everything we do to get your kitchen ready, so your first week feels easy.</p>' +
     items.map(function (g) { return '<h4>' + esc(g[0]) + '</h4><ul class="reset-list">' + g[1].map(function (i) { return '<li><strong>' + esc(i[0]) + '</strong><span>' + esc(i[1]) + '</span></li>'; }).join('') + '</ul>'; }).join('') +
-    '<p class="note">Plus Oklahoma sales tax. Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
+    '<p class="note">Sales tax included. Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
 }
 function row(a, sub, amt, cls) { return '<div class="row' + (cls ? ' ' + cls : '') + '"><span>' + esc(a) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span><span class="amt">' + amt + '</span></div>'; }
 function resultHTML() {
