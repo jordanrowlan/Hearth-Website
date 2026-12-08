@@ -109,10 +109,19 @@ home = f'''
     <article class="card stack"><h3>Kitchen Reset &middot; $575</h3><p>Where every Hearth home begins: about four hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers to keep, sized to your household. Plus sales tax.</p><p><a href="quiz.html">Find your Hearth plan</a></p></article>
     <article class="card stack"><h3>Dinners and gatherings</h3><p>Menus from around the world, built around your celebration.</p><p><a href="contact.html">Ask about it</a></p></article>
   </div>
-  <div class="stack" style="text-align:center;justify-items:center;margin-top:28px">
-    <p>A few gentle questions, and I'll put together a plan made for your home.</p>
-    <p><a class="btn" href="quiz.html">Find your Hearth plan</a></p>
+</section>
+
+<section class="how" aria-labelledby="how">
+  <div class="stack" style="text-align:center;justify-items:center">
+    <div class="label">How it works</div>
+    <h2 id="how">Three steps to a fridge full of real food.</h2>
   </div>
+  <ol class="steps3">
+    <li><span class="num" aria-hidden="true">1</span><h3>Find your plan</h3><p>Answer a few gentle questions about your household, your week and your tastes. I'll put together a plan made for your home.</p></li>
+    <li><span class="num" aria-hidden="true">2</span><h3>Your Kitchen Reset</h3><p>One visit to get to know your family and ready your kitchen: we refresh your fridge, freezer and pantry, and plan your first menu together.</p></li>
+    <li><span class="num" aria-hidden="true">3</span><h3>Meals in your fridge, every week</h3><p>I shop and cook in your kitchen, then stack your meals in glass, labeled and ready to heat. Groceries are billed at cost.</p></li>
+  </ol>
+  <p style="text-align:center;margin-top:28px"><a class="btn" href="quiz.html">Find your Hearth plan</a></p>
 </section>
 
 <section class="dark stack" aria-labelledby="news">

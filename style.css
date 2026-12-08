@@ -255,3 +255,29 @@ legend{padding:0;margin-bottom:10px}
 .faq dt{font-weight:600;margin-top:14px}
 .faq dd{margin:4px 0 0}
 .gift-band{margin-block:8px 40px}
+
+/* How it works: three steps */
+.how{margin-top:8px}
+.steps3{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:none}
+.steps3 li{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:26px 24px 24px;display:grid;gap:8px;align-content:start}
+.steps3 .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:"DM Serif Display",Georgia,serif;font-size:1.35rem;line-height:1}
+.steps3 h3{margin:6px 0 0}
+.steps3 p{margin:0}
+@media (min-width:781px){.steps3 li:not(:last-child)::after{content:"";position:absolute;top:47px;right:-21px;width:22px;border-top:1.5px dashed var(--rule)}}
+@media (max-width:780px){.steps3{grid-template-columns:1fr;gap:14px}.steps3 li{grid-template-columns:44px 1fr;column-gap:16px;padding:20px}.steps3 .num{grid-row:span 2}.steps3 h3{margin:0;align-self:center}.steps3 p{grid-column:2}}
+
+/* Phone menu: a Menu button that opens the links as a list */
+.menu-btn{display:none}
+@media (max-width:760px){
+  .site-head{flex-wrap:wrap;position:relative}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent);font:600 .95rem Figtree,system-ui,sans-serif;cursor:pointer}
+  .menu-btn svg{width:18px;height:18px}
+  .site-nav{flex-basis:100%;display:none}
+  .site-head.open .site-nav{display:block}
+  .site-nav ul{flex-direction:column;flex-wrap:nowrap;gap:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:6px 0;margin-top:4px}
+  .site-nav li{display:block!important}
+  .site-nav a{display:block;font-size:1.05rem;padding:13px 20px;white-space:normal}
+  .site-nav li+li a{border-top:1px solid var(--rule)}
+  .site-nav a[aria-current="page"]{text-decoration:none;font-weight:600}
+  .announce{font-size:.85rem;padding-block:8px}
+}
