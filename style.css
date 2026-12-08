@@ -306,3 +306,10 @@ body{background-image:var(--grain);background-repeat:repeat}
  .photo-strip{grid-template-columns:repeat(2,1fr)}
  .split.dark{padding:24px}
 }
+/* Home gift band with sample card */
+.gift-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:36px;align-items:center}
+.gift-sample{margin:0;display:grid;gap:8px}
+.gift-sample .gp-email{transform:rotate(1.5deg);max-width:360px}
+.gift-sample figcaption{text-align:center;font-size:.85rem}
+@media (max-width:780px){.gift-split{grid-template-columns:1fr;gap:24px}.gift-sample .gp-email{transform:none}}
+.gift-sample .gp-codeval{white-space:nowrap;font-size:16px}
