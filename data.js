@@ -91,7 +91,7 @@ var HEARTH = {
     labels: [
       { name: "Potatoes au Gratin", storage: "Keep refrigerated. Reheat to 165°F.",
         parts: [{ ingredients: "potatoes, heavy cream, gruyère cheese, milk, butter, onions, garlic, salt, thyme, black pepper, nutmeg [CONFIRM]" }],
-        contains: "Milk [+ Wheat if a flour roux is used]" },
+        contains: "Milk" },
       { name: "Caramelized Brussels Sprouts", storage: "Keep refrigerated. Reheat to 165°F.",
         parts: [{ ingredients: "Brussels sprouts, olive oil, balsamic vinegar, honey, salt, black pepper [CONFIRM order]" }],
         contains: "" },
@@ -102,8 +102,8 @@ var HEARTH = {
           { title: "Dressing", ingredients: "olive oil, apple cider vinegar, maple syrup, Dijon mustard (water, mustard seed, vinegar, salt), salt, pepper [CONFIRM]" }],
         contains: "Tree nuts (pecans), Milk (goat's milk)" },
       { name: "Horseradish Cream Sauce", storage: "Keep refrigerated.",
-        parts: [{ ingredients: "sour cream (cultured cream), egg-free mayonnaise ([CONFIRM: copy the sub-ingredients from the jar]), prepared horseradish (horseradish, vinegar, salt), lemon juice, chives, salt, black pepper" }],
-        contains: "Milk [+ Soy if the egg-free mayo lists soy]" },
+        parts: [{ ingredients: "sour cream (cultured cream), mayonnaise (soybean oil, eggs, water, distilled and cider vinegar, salt, oleoresin paprika, natural flavors, calcium disodium EDTA) [CONFIRM: Duke's jar list], prepared horseradish (horseradish, vinegar, salt), lemon juice, chives, salt, black pepper" }],
+        contains: "Milk, Eggs" },
       { name: "Dinner Rolls", storage: "", 
         parts: [{ ingredients: "wheat flour (enriched), milk, butter, eggs, sugar, yeast, salt [CONFIRM]" }],
         contains: "Wheat, Milk, Eggs" },
@@ -120,7 +120,7 @@ var HEARTH = {
     // Made at The Tulsa Kitchen (not home-made), so a short note rather than an LFFA label.
     proteinNotes: [
       { name: "Glazed Spiral Ham", text: "[CONFIRM: ham and glaze ingredients, and any allergens]" },
-      { name: "Braised Short Ribs", text: "Beef short ribs braised with red wine [CONFIRM: the rest of the braise, and any allergens]" }
+      { name: "Braised Short Ribs", text: "Beef short ribs braised with onions, carrots, celery, red wine, beef stock, tomato paste, shallots, garlic and bay leaf. [CONFIRM: any allergens in the beef stock]" }
     ],
     allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. Please tell me about any allergies when you order."
   },
