@@ -85,9 +85,9 @@ var HEARTH = {
       { key: "brittle", name: "Peanut Brittle", size: "1 lb", price: 16, allergen: "Contains peanuts" }
     ],
     // Full LFFA labels for the home-made items, shown under "See what's in every dish".
-    // The section stays hidden until labelsReady is true. Before turning it on: replace every
-    // [CONFIRM] with the real recipe (heaviest first) and fill in freshStart.producer.regNo.
-    labelsReady: false,
+    // The section shows while labelsReady is true. The web labels leave out the ODAFF number until
+    // freshStart.producer.regNo is filled in; the printed labels need it.
+    labelsReady: true,
     labels: [
       { name: "Potatoes au Gratin", storage: "Keep refrigerated. Reheat to 165°F.",
         parts: [{ ingredients: "potatoes, heavy cream, whole milk, gruyère cheese (milk, salt, cultures, enzymes), onions, butter (cream, salt), garlic, salt, thyme, black pepper, nutmeg" }],
@@ -119,10 +119,10 @@ var HEARTH = {
     ],
     // Made at The Tulsa Kitchen (not home-made), so a short note rather than an LFFA label.
     proteinNotes: [
-      { name: "Glazed Spiral Ham", text: "Spiral-cut ham with a glaze of brown sugar, honey, butter, Dijon mustard, orange juice and cloves. Contains: Milk (butter)." },
-      { name: "Braised Short Ribs", text: "Beef short ribs braised with onions, carrots, celery, red wine, beef stock, tomato paste, shallots, garlic and bay leaf." }
+      { name: "Glazed Spiral Ham", text: "Spiral-cut ham from Sam's Club with a glaze of brown sugar, honey, butter, Dijon mustard, orange juice and cloves. Contains: Milk (butter)." },
+      { name: "Braised Short Ribs", text: "Beef short ribs braised with onions, carrots, celery, red wine, store-bought beef stock, tomato paste, shallots, garlic and bay leaf." }
     ],
-    allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. Please tell me about any allergies when you order."
+    allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. The ham and beef stock are store-bought; ask me if you'd like to see their labels. Please tell me about any allergies when you order."
   },
 
   thanksgiving: {
