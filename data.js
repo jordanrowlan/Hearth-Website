@@ -18,6 +18,45 @@ var HEARTH = {
   // Where the Contact form and email sign-up are sent (emailed to Jordan's Gmail).
   formsApi: "https://hearth-checkout.jordansrowlan.workers.dev/send-form",
 
+  // ---------------- GIFT CARDS ----------------
+  // Emailed to the recipient right after payment. Never expire.
+  gifts: {
+    checkoutApi: "https://hearth-checkout.jordansrowlan.workers.dev",
+    cards: [
+      { key: "g100", label: "$100", price: 100, line: "Good toward any Hearth service" },
+      { key: "g250", label: "$250", price: 250, line: "Good toward any Hearth service" },
+      { key: "g500", label: "$500", price: 500, line: "Good toward any Hearth service" },
+      { key: "reset", label: "Kitchen Reset", price: 625, line: "One full Kitchen Reset, sales tax included, booked anytime." }
+    ],
+    resetWords: "About 4 hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers, sized to your household. A $575 value."
+  },
+
+  // ---------------- FRESH START (January 2027) ----------------
+  freshStart: {
+    price: 895,
+    checkoutApi: "https://hearth-checkout.jordansrowlan.workers.dev",
+    // Reset days (the checkout service has the same list). Each day takes one booking.
+    days: [
+      { key: "mon4am", label: "Monday, January 4, morning" },
+      { key: "mon4pm", label: "Monday, January 4, afternoon" },
+      { key: "wed6am", label: "Wednesday, January 6, morning" },
+      { key: "wed6pm", label: "Wednesday, January 6, afternoon" },
+      { key: "thu7", label: "Thursday, January 7" },
+      { key: "fri8", label: "Friday, January 8" }
+    ],
+    // Producer line printed on every LFFA label. Fill in regNo (like "OLFFA-000123") once ODAFF issues it;
+    // per ODAFF (Dec 7) the registration number replaces the home address on labels and online.
+    // While regNo is "", the page shows "Opening soon" instead of the Claim button.
+    producer: { business: "Hearth Kitchen Co., LLC", name: "Jordan Rowlan", phone: "918-968-5002", regNo: "" },
+    shots: [
+      { key: "ruby", name: "Hearth Ruby Red Shot", color: "#9B1B30", ingredients: "beets, apples, lemon juice, ginger, honey, apple cider vinegar" },
+      { key: "carrot", name: "Hearth Carrot & Orange Shot", color: "#E07B24", ingredients: "carrots, oranges, lemon juice, ginger, turmeric, honey, apple cider vinegar, black pepper" },
+      { key: "green", name: "Hearth Green Shot", color: "#5E8C31", ingredients: "cucumbers, celery, green apples, spinach, lemon juice, ginger, honey, apple cider vinegar" },
+      { key: "indigo", name: "Hearth Indigo Shot", color: "#3B3B8C", ingredients: "blueberries, blackberries, apples, lemon juice, honey, apple cider vinegar" }
+    ],
+    shotSize: "Cold-pressed juice shot, 2 fl oz."
+  },
+
   // ---------------- CHRISTMAS 2026 ----------------
   christmas: {
     orderBy: "2026-12-12T23:59:59-06:00",   // orders close at the end of Saturday, Dec 12 (Central time)
@@ -44,6 +83,44 @@ var HEARTH = {
       { key: "datebites", name: "Chocolate Almond Date Bites", size: "One dozen", price: 30, allergen: "Contains tree nuts" },
       { key: "fudge", name: "Chocolate Fudge", size: "1 lb", price: 18, allergen: "" },
       { key: "brittle", name: "Peanut Brittle", size: "1 lb", price: 16, allergen: "Contains peanuts" }
+    ],
+    // Full LFFA labels for the home-made items, shown under "See what's in every dish".
+    // The section stays hidden until labelsReady is true. Before turning it on: replace every
+    // [CONFIRM] with the real recipe (heaviest first) and fill in freshStart.producer.regNo.
+    labelsReady: false,
+    labels: [
+      { name: "Potatoes au Gratin", storage: "Keep refrigerated. Reheat to 165°F.",
+        parts: [{ ingredients: "potatoes, heavy cream, gruyère cheese, milk, butter, onions, garlic, salt, thyme, black pepper, nutmeg [CONFIRM]" }],
+        contains: "Milk [+ Wheat if a flour roux is used]" },
+      { name: "Caramelized Brussels Sprouts", storage: "Keep refrigerated. Reheat to 165°F.",
+        parts: [{ ingredients: "Brussels sprouts, olive oil, balsamic vinegar, honey, salt, black pepper [CONFIRM order]" }],
+        contains: "" },
+      { name: "Winter Pear Salad", storage: "Keep refrigerated.", note: "Candied pecans and dressing are packed on the side.",
+        parts: [
+          { title: "Salad", ingredients: "mixed greens, pears, dried cranberries [CONFIRM the cranberries' list], goat cheese (pasteurized goat's milk, salt, cultures, enzymes) [CONFIRM from the package]" },
+          { title: "Candied pecans", ingredients: "pecans, sugar, butter, cinnamon, salt [CONFIRM]" },
+          { title: "Dressing", ingredients: "olive oil, apple cider vinegar, maple syrup, Dijon mustard (water, mustard seed, vinegar, salt), salt, pepper [CONFIRM]" }],
+        contains: "Tree nuts (pecans), Milk (goat's milk)" },
+      { name: "Horseradish Cream Sauce", storage: "Keep refrigerated.",
+        parts: [{ ingredients: "sour cream (cultured cream), egg-free mayonnaise ([CONFIRM: copy the sub-ingredients from the jar]), prepared horseradish (horseradish, vinegar, salt), lemon juice, chives, salt, black pepper" }],
+        contains: "Milk [+ Soy if the egg-free mayo lists soy]" },
+      { name: "Dinner Rolls", storage: "", 
+        parts: [{ ingredients: "wheat flour (enriched), milk, butter, eggs, sugar, yeast, salt [CONFIRM]" }],
+        contains: "Wheat, Milk, Eggs" },
+      { name: "Chocolate Fudge", storage: "",
+        parts: [{ ingredients: "sugar, sweetened condensed milk (milk, sugar), semi-sweet chocolate (sugar, chocolate liquor, cocoa butter, soy lecithin, vanilla), butter, vanilla extract, salt [CONFIRM from the chocolate package]" }],
+        contains: "Milk, Soy [CONFIRM]" },
+      { name: "Chocolate Almond Date Bites", storage: "",
+        parts: [{ ingredients: "dates, almonds, dark chocolate (chocolate liquor, sugar, cocoa butter, vanilla), pistachios, cocoa powder, sea salt [CONFIRM]" }],
+        contains: "Tree nuts (almonds, pistachios) [+ Milk/Soy per the chocolate label]" },
+      { name: "Peanut Brittle", storage: "",
+        parts: [{ ingredients: "sugar, peanuts, corn syrup, butter, baking soda, salt, vanilla extract [CONFIRM]" }],
+        contains: "Peanuts, Milk" }
+    ],
+    // Made at The Tulsa Kitchen (not home-made), so a short note rather than an LFFA label.
+    proteinNotes: [
+      { name: "Glazed Spiral Ham", text: "[CONFIRM: ham and glaze ingredients, and any allergens]" },
+      { name: "Braised Short Ribs", text: "Beef short ribs braised with red wine [CONFIRM: the rest of the braise, and any allergens]" }
     ],
     allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. Please tell me about any allergies when you order."
   },

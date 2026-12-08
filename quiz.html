@@ -241,17 +241,8 @@ var TEA = [['black', 'Black tea'], ['green', 'Green tea'], ['matcha', 'Matcha'],
 var LUNCH = { hot: 'Hot lunches to heat up', cold: 'Chilled lunches in divided containers', mix: 'A mix of both' };
 var WEEK = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 var ADD = { bread: 40, sweet: 35, little: 25, earth: 100, third: 100 };
-// Kitchen Reset prices by plan, serving style and household size; each list is indexed by the number of Little Plates
-var RESET = {
-  taste: { single: {1:[375],2:[400],3:[425],4:[450],5:[500],6:[525],7:[550],8:[575],9:[600],10:[650],11:[675],12:[700]},
-             family: {1:[375],2:[400,425],3:[400,450,475],4:[425,475,500,525],5:[450,475,500,525,550],6:[450,475,500,525,550,575],7:[450,475,500,525,550,575,600],8:[450,475,500,525,550,575,600,625],9:[450,475,500,525,550,600,625,650,675],10:[450,500,525,550,575,600,625,650,675,700],11:[475,500,525,550,575,600,625,650,675,700,725],12:[475,500,525,550,575,600,625,650,675,700,725,750]} },
-  gather: { single: {1:[375],2:[425],3:[475],4:[525],5:[575],6:[600],7:[650],8:[700],9:[750],10:[800],11:[825],12:[875]},
-             family: {1:[375],2:[450,475],3:[450,500,525],4:[475,525,575,600],5:[500,525,575,625,650],6:[500,525,575,625,650,700],7:[500,550,575,625,650,700,750],8:[500,550,575,625,675,700,750,800],9:[500,550,600,625,675,700,750,800,825],10:[500,550,600,625,675,725,750,800,850,875],11:[525,550,600,625,675,725,750,800,850,875,925],12:[525,550,600,650,675,725,775,800,850,900,925,975]} },
-  harvest: { single: {1:[400],2:[450],3:[500],4:[575],5:[625],6:[675],7:[725],8:[800],9:[850],10:[900],11:[950],12:[1025]},
-             family: {1:[400],2:[475,525],3:[475,525,575],4:[525,575,625,675],5:[525,575,625,675,725],6:[525,575,625,675,750,800],7:[525,575,650,700,750,800,850],8:[525,600,650,700,750,800,850,900],9:[550,600,650,700,750,800,850,900,950],10:[550,600,650,700,750,800,850,925,975,1025],11:[550,600,650,700,750,800,875,925,975,1025,1075],12:[550,600,650,700,775,825,875,925,975,1025,1075,1125]} },
-  harvestThirdPrep: {5:550, 6:575, 7:625, 8:675, 9:700, 10:750, 11:800, 12:825}
-};
 var SHOTS_PER_PERSON = 7;
+var RESET_PRICE = 575; // one flat Kitchen Reset price (Dec 2026)
 
 function fresh() {
   return { i: 0, name: '', family: '', birthday: '', email: '', phone: '', hp: '', sendStatus: '', sentSummary: '', season: null, plan: null, people: null, adults: 1, children: 0, ages: [],
@@ -306,10 +297,7 @@ function glassCounts() {
   return { family: fam, dishes: fam ? batch + 2 : 0, singles: fam ? (batch + 2) * littleCount() : (batch + 2) * n, shots: SHOTS_PER_PERSON * n };
 }
 function resetFee() {
-  var n = Math.min(Math.max(headCount(), 1), 12);
-  if (thirdPrep()) return RESET.harvestThirdPrep[Math.max(n, 5)];
-  var row = RESET[state.plan][styleOf()][n], lc = littleCount();
-  return row[Math.min(lc, row.length - 1)];
+  return RESET_PRICE;
 }
 function addons() {
   var a = [];
@@ -659,13 +647,13 @@ function resetHTML() {
       ['A wellness shot tasting', 'You’ll try your first shot.'],
       ['Your first menu', 'We plan your first week together and put your first prep day on the calendar.']]],
     ['Yours to keep', [
-      ['Your own glassware', glassLine() + '. Sized to your plan and your table.'],
+      ['Your own glassware', glassLine() + '. Up to $95 of glass containers is included, sized to your household. Anything extra is added at cost.'],
       ['A starter pantry', pantryLine()]]]
   ];
   return '<div class="reset"><div class="reset-head"><h3>Your Kitchen Reset</h3><span class="reset-amt">' + money(resetFee()) + '<span>one time</span></span></div>' +
     '<p class="reset-lede">Everything we do to get your kitchen ready, so your first week feels easy.</p>' +
     items.map(function (g) { return '<h4>' + esc(g[0]) + '</h4><ul class="reset-list">' + g[1].map(function (i) { return '<li><strong>' + esc(i[0]) + '</strong><span>' + esc(i[1]) + '</span></li>'; }).join('') + '</ul>'; }).join('') +
-    '<p class="note">Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
+    '<p class="note">Plus Oklahoma sales tax. Paid before your first prep day and non-refundable, because the glassware and pantry are bought just for you. If your reset visit runs past five hours, extra time is $85 an hour, and I’ll always ask first.</p></div>';
 }
 function row(a, sub, amt, cls) { return '<div class="row' + (cls ? ' ' + cls : '') + '"><span>' + esc(a) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span><span class="amt">' + amt + '</span></div>'; }
 function resultHTML() {
@@ -681,7 +669,7 @@ function resultHTML() {
     sharedHTML() +
     '<h2>Your plan</h2>' +
     '<div class="allin"><span class="allin-num">About ' + money(svc + gw) + '</span><span class="allin-per">a week, all in</span>' +
-    '<p>That\u2019s ' + money(svc) + ' for my service, plus about ' + money(gw) + ' for your groceries at cost.</p></div>' +
+    '<p>That\u2019s ' + money(svc) + ' for my service, plus about ' + money(gw) + ' for your groceries at cost. Oklahoma sales tax is added to my service.</p></div>' +
     '<h3 class="when-h">What you pay, and when</h3><ol class="paywhen">' +
       '<li><span class="pw-when">Before we begin</span><span class="pw-what">Kitchen Reset, one time</span><span class="pw-amt">' + money(resetFee()) + '</span></li>' +
       '<li><span class="pw-when">Ahead of time</span><span class="pw-what">Your grocery fund, paid weekly or monthly (' + money(groceries()) + ' a month)</span><span class="pw-amt">about ' + money(gw) + ' / week</span></li>' +
@@ -772,7 +760,7 @@ function partnerText() {
   L.push('WHAT THE KITCHEN RESET COVERS');
   L.push('• A welcome call, then an in-home visit to learn what each of us likes, dislikes and can’t eat');
   L.push('• A refresh of our fridge, freezer and pantry, with a shelf set up for our meals');
-  L.push('• Ours to keep: ' + glassLine());
+  L.push('• Ours to keep: ' + glassLine() + ' (up to $95 of glass, sized to our household)');
   L.push('• Ours to keep: about $110 of pantry staples bought just for our kitchen');
   L.push('• Our first menu, planned together, and our first prep day booked');
   L.push('');

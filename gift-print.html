@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Your Gift Card | Hearth Kitchen Co.</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">
+<style>
+@page{size:letter;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#F4EDE4;color:#282C30;font-family:Figtree,system-ui,sans-serif}
+.bar{max-width:7in;margin:24px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar p{margin:0;font-size:15px;color:#534E3B}
+.bar button{font:600 16px Figtree,sans-serif;background:#4F5223;color:#F4EDE4;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;min-height:44px}
+.sheet{width:8.5in;max-width:100%;margin:16px auto 40px;background:#fff;padding:.5in .75in;display:flex;justify-content:center}
+.trim{width:7in;max-width:100%;aspect-ratio:7/5;outline:1px dashed #9A9F8C;padding:.19in;background:#fff}
+.f1{height:100%;border:1.5px solid #4F5223;padding:4px}
+.f2{height:100%;border:1px solid #B8975A;padding:16px 36px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#4F5223;font-weight:600}
+.script{font-family:"Pinyon Script",cursive;font-size:36px;color:#B8975A;line-height:1}
+.amt{margin:0;font-family:"DM Serif Display",serif;font-weight:400;font-size:66px;line-height:1;color:#4F5223}
+.amt.reset{font-size:44px}
+.reset-words{font-size:13px;line-height:1.5;max-width:470px}
+.rows{width:100%;display:grid;gap:6px;text-align:left;font-size:14px;color:#4F5223}
+.rows div{display:flex;gap:10px;border-bottom:1px solid #D9D2C4;padding-bottom:4px}
+.rows b{font-weight:600;min-width:62px}
+.rows span{color:#282C30;overflow-wrap:anywhere}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:#4F5223;gap:10px}
+.code{font-family:"DM Serif Display",serif;font-size:18px;color:#282C30}
+.never{font-weight:600;color:#8A6D33}
+.site{font-size:12px;color:#534E3B}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;width:8.5in;max-width:none}}
+@media (max-width:640px){.sheet{padding:16px}.f2{padding:12px 16px}.amt{font-size:48px}.script{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="bar"><p>Your Hearth gift card, ready to print. One card per page; trim on the dashed line.</p><button type="button" onclick="window.print()">Print this card</button></div>
+<div class="sheet"><div class="trim"><div class="f1"><div class="f2">
+  <svg width="24" height="31" viewBox="42 2 36 46" aria-hidden="true"><path d="M60 4c6 9 15 15 15 27 0 9-7 15-15 15s-15-6-15-15c0-6 3-10 6-13 0 5 3 8 6 8-3-8 0-16 3-22z" fill="#B8975A"/></svg>
+  <div class="brand">Hearth Kitchen Co.</div>
+  <div class="script">A gift for you</div>
+  <h1 class="amt" id="amt">Gift card</h1>
+  <div class="reset-words" id="rw" hidden>About 4 hours refreshing your fridge, freezer and pantry, a starter pantry of fresh staples, and up to $95 of glass containers, sized to your household. A $575 value, sales tax included.</div>
+  <div class="rows">
+    <div><b>To</b><span id="to"></span></div>
+    <div><b>From</b><span id="from"></span></div>
+    <div id="mrow"><b>Message</b><span id="msg"></span></div>
+  </div>
+  <div class="foot"><div>Code <span class="code" id="code"></span></div><div class="never">Never expires</div></div>
+  <div class="site" id="site">hearthkitchencompany.com &middot; 918-968-5002</div>
+</div></div></div></div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.hash.slice(1)), k=p.get("k")||"";
+  var reset=k==="reset", $=function(id){return document.getElementById(id);};
+  $("amt").textContent=reset?"Kitchen Reset":(/^\$\d+$/.test(k)?k:"Gift card");
+  if(reset){$("amt").className="amt reset";$("rw").hidden=false;$("site").textContent="Book at hearthkitchencompany.com · 918-968-5002";}
+  $("to").textContent=(p.get("to")||"").slice(0,60);
+  $("from").textContent=(p.get("from")||"").slice(0,60);
+  var m=(p.get("m")||"").slice(0,300); if(m)$("msg").textContent="“"+m+"”"; else $("mrow").hidden=true;
+  $("code").textContent=(p.get("c")||"").replace(/[^A-Z0-9-]/g,"").slice(0,24);
+})();
+</script>
+</body>
+</html>
