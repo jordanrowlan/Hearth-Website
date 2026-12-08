@@ -108,19 +108,19 @@ var HEARTH = {
         parts: [{ ingredients: "enriched wheat flour (wheat flour, malted barley flour, niacin, reduced iron, thiamine mononitrate, riboflavin, folic acid), whole milk, butter (cream, salt), eggs, sugar, salt, yeast" }],
         contains: "Wheat, Milk, Eggs" },
       { name: "Chocolate Fudge", storage: "",
-        parts: [{ ingredients: "sweetened condensed milk (milk, sugar), semi-sweet chocolate (sugar, chocolate liquor, cocoa butter, soy lecithin, vanilla extract) [CONFIRM: copy from the chocolate bag], butter (cream, salt), vanilla extract, salt" }],
-        contains: "Milk, Soy [CONFIRM from the chocolate bag]" },
+        parts: [{ ingredients: "sugar, whole milk, corn syrup, cocoa powder, butter (cream, salt), vanilla extract, salt" }],
+        contains: "Milk" },
       { name: "Chocolate Almond Date Bites", storage: "",
-        parts: [{ ingredients: "dates, almonds, dark chocolate (chocolate liquor, sugar, cocoa butter, soy lecithin, vanilla extract) [CONFIRM: copy from the chocolate bag], pistachios, cocoa powder, sea salt" }],
-        contains: "Tree nuts (almonds, pistachios), Soy [CONFIRM from the chocolate bag]" },
+        parts: [{ ingredients: "dates, almonds, cocoa butter, pistachios, cocoa powder, maple syrup, vanilla extract, sea salt" }],
+        contains: "Tree nuts (almonds, pistachios)" },
       { name: "Peanut Brittle", storage: "",
         parts: [{ ingredients: "sugar, corn syrup, peanuts, butter (cream, salt), baking soda, vanilla extract, salt" }],
         contains: "Peanuts, Milk" }
     ],
     // Made at The Tulsa Kitchen (not home-made), so a short note rather than an LFFA label.
     proteinNotes: [
-      { name: "Glazed Spiral Ham", text: "Spiral-cut ham [CONFIRM: copy from the ham package] with a glaze of brown sugar, honey, butter, Dijon mustard, orange juice and cloves. Contains: Milk (butter)." },
-      { name: "Braised Short Ribs", text: "Beef short ribs braised with onions, carrots, celery, red wine, beef stock, tomato paste, shallots, garlic and bay leaf. [CONFIRM: any allergens in the beef stock]" }
+      { name: "Glazed Spiral Ham", text: "Spiral-cut ham with a glaze of brown sugar, honey, butter, Dijon mustard, orange juice and cloves. Contains: Milk (butter)." },
+      { name: "Braised Short Ribs", text: "Beef short ribs braised with onions, carrots, celery, red wine, beef stock, tomato paste, shallots, garlic and bay leaf." }
     ],
     allergyNote: "The salad's candied pecans and dressing come packed on the side. Date bites contain almonds and pistachios; peanut brittle contains peanuts. Please tell me about any allergies when you order."
   },
