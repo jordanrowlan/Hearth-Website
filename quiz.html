@@ -194,6 +194,10 @@ input[type="date"] { font: inherit; color: var(--fg); background: var(--card); b
 .sitebar a { color: var(--muted); text-decoration: none; }
 .sitebar a:hover { color: var(--terra); text-decoration: underline; }
 .brand { text-decoration: none; }
+.quiz-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.quiz-photos figure{margin:0}
+.quiz-photos img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+@media (max-width:560px){.quiz-photos img{height:110px}}
 </style>
 </head>
 <body>
@@ -372,6 +376,7 @@ function render() {
   if (step === 'name') {
     h += progress() + '<h1>Let’s start with you.</h1>' +
       '<p class="lede">A few gentle questions, and I’ll put together a plan made for your home.</p>' +
+      '<div class="photo-row short quiz-photos" aria-hidden="true"><figure><img src="images/fridge-pastas.jpg" alt=""></figure><figure><img src="images/wellness-shots.jpg" alt=""></figure></div>' +
       '<div class="field"><label for="firstName">Your first name</label><input id="firstName" type="text" autocomplete="given-name" value="' + esc(state.name) + '"></div>' +
       '<input type="text" id="hkWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" value="' + esc(state.hp) + '">' +
       '<div class="field"><label for="familyName">Your family name (optional)</label><input id="familyName" type="text" autocomplete="family-name" value="' + esc(state.family) + '"></div>' +
