@@ -10,9 +10,9 @@ var HEARTH = {
     phone: "918-968-5002",
     email: "jordansrowlan@gmail.com",
     area: "Tulsa Metro area",
-    // Leave "" until the handles are decided, and the links stay hidden.
-    tiktok: "",
-    instagram: ""
+    // Social handles (no @). Leave "" to hide a link.
+    tiktok: "hearthkitchenco",
+    instagram: "hearthkitchenco"
   },
 
   // Where the Contact form and email sign-up are sent (emailed to Jordan's Gmail).
