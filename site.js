@@ -3,6 +3,12 @@
 (function () {
   var C = HEARTH.contact;
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // Seasonal swaps: [data-until="christmas"] shows until Christmas orders close, [data-after="christmas"] after.
+  if (window.HEARTH && HEARTH.christmas && HEARTH.christmas.orderBy) {
+    var xmasOver = new Date() > new Date(HEARTH.christmas.orderBy);
+    document.querySelectorAll('[data-until="christmas"]').forEach(function (el) { el.hidden = xmasOver; });
+    document.querySelectorAll('[data-after="christmas"]').forEach(function (el) { el.hidden = !xmasOver; });
+  }
 
   var social = document.querySelector("[data-social]");
   if (social) {

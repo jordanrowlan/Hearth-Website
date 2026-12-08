@@ -333,3 +333,6 @@ body{background-image:var(--grain);background-repeat:repeat}
 .photo-row .photo-note{grid-column:1/-1;margin-top:0}
 .quiz-photos{max-width:460px}
 @media (max-width:560px){.photo-row img{height:170px}.photo-row.short img{height:120px}.photo-row.three{gap:8px}}
+.hero-contact{margin:4px 0 0;font-size:.95rem;color:var(--muted)}
+.policies h2{margin-top:18px}
+.policy-list{margin:0;padding-left:1.2em;display:grid;gap:8px}
