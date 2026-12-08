@@ -44,7 +44,8 @@ var HEARTH = {
       { key: "thu7", label: "Thursday, January 7" },
       { key: "fri8", label: "Friday, January 8" }
     ],
-    // Producer line printed on every shot label. Fill in regNo once ODAFF registration is approved.
+    // Producer line printed on every LFFA label. Fill in regNo (like "OLFFA-000123") once ODAFF issues it;
+    // per ODAFF (Dec 7) the registration number replaces the home address on labels and online.
     // While regNo is "", the page shows "Opening soon" instead of the Claim button.
     producer: { business: "Hearth Kitchen Co., LLC", name: "Jordan Rowlan", phone: "918-968-5002", regNo: "" },
     shots: [

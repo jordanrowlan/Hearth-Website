@@ -144,7 +144,7 @@
   (function(){
     if(!X.labelsReady||!X.labels)return;
     var P=HEARTH.freshStart.producer;
-    var foot=P.business+" \u00b7 "+P.name+" \u00b7 "+P.phone+" \u00b7 "+(P.regNo?"ODAFF Reg. No. "+P.regNo:"[ODAFF registration number]")+"\n"+
+    var foot=P.business+" \u00b7 "+P.name+" \u00b7 "+P.phone+" \u00b7 "+(P.regNo?"Registration # "+P.regNo:"Registration # [OLFFA number]")+"\n"+
       "This product was produced in a facility that is exempt from government licensing and inspection.";
     var blocks=X.labels.map(function(l){
       var t=l.name+(l.note?"\n"+l.note:"")+"\n\n"+l.parts.map(function(p){return (p.title?p.title+": ":"Ingredients: ")+p.ingredients;}).join("\n")+

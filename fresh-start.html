@@ -105,7 +105,7 @@
   var $=function(id){return document.getElementById(id);};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   // ---------- labels (the full text printed on each carrier card) ----------
-  var producer=P.business+" · "+P.name+" · "+P.phone+" · "+(P.regNo?"ODAFF Reg. No. "+P.regNo:"[ODAFF registration number]");
+  var producer=P.business+" · "+P.name+" · "+P.phone+" · "+(P.regNo?"Registration # "+P.regNo:"Registration # [OLFFA number]");
   function labelText(s){
     return s.name+"\n"+F.shotSize+"\nIngredients: "+s.ingredients+"\n\n"+producer+"\n\n"+
       "This product was produced in a facility that is exempt from government licensing and inspection.\n\n"+
