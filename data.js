@@ -47,7 +47,7 @@ var HEARTH = {
     // Producer line printed on every LFFA label. Fill in regNo (like "OLFFA-000123") once ODAFF issues it;
     // per ODAFF (Dec 7) the registration number replaces the home address on labels and online.
     // While regNo is "", the page shows "Opening soon" instead of the Claim button.
-    producer: { business: "Hearth Kitchen Co., LLC", name: "Jordan Rowlan", phone: "918-968-5002", regNo: "" },
+    producer: { business: "Hearth Kitchen Co., LLC", name: "Jordan Rowlan", phone: "918-968-5002", regNo: "OLFFA-001696" },
     shots: [
       { key: "ruby", name: "Hearth Ruby Red Shot", color: "#9B1B30", ingredients: "beets, apples, lemon juice, ginger, honey, apple cider vinegar" },
       { key: "carrot", name: "Hearth Carrot & Orange Shot", color: "#E07B24", ingredients: "carrots, oranges, lemon juice, ginger, turmeric, honey, apple cider vinegar, black pepper" },
