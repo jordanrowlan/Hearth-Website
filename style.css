@@ -336,3 +336,20 @@ body{background-image:var(--grain);background-repeat:repeat}
 .hero-contact{margin:4px 0 0;font-size:.95rem;color:var(--muted)}
 .policies h2{margin-top:18px}
 .policy-list{margin:0;padding-left:1.2em;display:grid;gap:8px}
+
+/* lighter pages */
+.dish-toggle>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;color:var(--head)}
+.dish-toggle>summary::-webkit-details-marker{display:none}
+.dish-toggle>summary::after{content:"+";margin-left:auto;font-family:Figtree,sans-serif}
+.dish-toggle[open]>summary::after{content:"\2212"}
+.dish-toggle>summary .hint{font-family:Figtree,sans-serif;font-size:.85rem}
+.dish-toggle[open]>summary{margin-bottom:12px}
+.cb-zip{max-width:1040px;margin:0 auto 10px;display:grid;gap:6px}
+.cb-zip label{font-weight:600;font-size:.95rem}
+.cb-zip input{max-width:160px}
+.cb-zip #zipmsg{margin:0;font-size:.85rem}
+.gift-slim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.gift-slim p{margin:0}
+.gift-peek>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.95rem}
+.gift-peek .gp-email{margin-top:12px}
+@media (min-width:781px){.gift-peek>summary{display:none}}
