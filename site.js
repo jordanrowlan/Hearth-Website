@@ -9,6 +9,12 @@
     document.querySelectorAll('[data-until="christmas"]').forEach(function (el) { el.hidden = xmasOver; });
     document.querySelectorAll('[data-after="christmas"]').forEach(function (el) { el.hidden = !xmasOver; });
   }
+  if (window.HEARTH && HEARTH.freshStart && HEARTH.freshStart.closeBy) {
+    var fsOver = new Date() > new Date(HEARTH.freshStart.closeBy);
+    document.querySelectorAll('[data-until="freshstart"]').forEach(function (el) { el.hidden = fsOver; });
+  }
+  var ann = document.querySelector(".announce");
+  if (ann && !ann.querySelector("a:not([hidden])")) ann.hidden = true;
 
   var social = document.querySelector("[data-social]");
   if (social) {

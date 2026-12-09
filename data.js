@@ -34,6 +34,7 @@ var HEARTH = {
   // ---------------- FRESH START (January 2027) ----------------
   freshStart: {
     price: 895,
+    closeBy: "2026-12-31T23:59:59-06:00",   // sales close (Central time); the homepage banner hides after this
     checkoutApi: "https://hearth-checkout.jordansrowlan.workers.dev",
     // Reset days (the checkout service has the same list). Each day takes one booking.
     days: [
