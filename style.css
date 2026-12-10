@@ -353,4 +353,4 @@ body{background-image:var(--grain);background-repeat:repeat}
 .gift-peek>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.95rem}
 .gift-peek .gp-email{margin-top:12px}
 @media (min-width:781px){.gift-peek>summary{display:none}}
-.rainbow-photo{margin:4px 0}.rainbow-photo img{display:block;width:100%;max-width:640px;height:auto;border-radius:18px}
+.rainbow-photo{margin:4px 0}.rainbow-photo img{display:block;width:100%;max-width:520px;height:auto;border-radius:18px}
