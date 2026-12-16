@@ -62,6 +62,8 @@ var HEARTH = {
   christmas: {
     orderBy: "2026-12-12T23:59:59-06:00",   // orders close at the end of Saturday, Dec 12 (Central time)
     orderByText: "Saturday, December 12",
+    lateBy: "2026-12-19T23:59:59-06:00",    // Inner Circle late orders (private link only) close at the end of Saturday, Dec 19
+    lateByText: "Saturday, December 19",
     deliveryText: "Wednesday, December 23",
     deliveryNote: "Free delivery",          // shown on the page and at checkout
     dinnerLimit: 12,                        // checkout closes after this many dinners are sold

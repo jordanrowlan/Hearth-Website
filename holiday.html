@@ -157,6 +157,8 @@
   })();
 
   var closed=new Date()>new Date(X.orderBy), zipOk=false, circle=null, circleInfo=null, left=X.dinnerLimit;
+  // Inner Circle late orders: after the public deadline, the private link keeps ordering open until X.lateBy.
+  var lateWindow=closed&&!!X.lateBy&&new Date()<=new Date(X.lateBy);
   var zf=document.getElementById("zipform"), zi=document.getElementById("zip"), zm=document.getElementById("zipmsg");
 
   // ---------- cart ----------
@@ -231,20 +233,31 @@
   var qs=new URLSearchParams(location.search), tok=qs.get("circle");
   if(tok){qs.delete("circle");history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}
   else{try{tok=localStorage.getItem("hearthCircle");}catch(e){}}
-  if(tok&&!closed){fetch(API+"/circle?t="+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(d){
-    if(d.ok){circle=tok;circleInfo=d;try{localStorage.setItem("hearthCircle",tok);}catch(e){}
-      var b=document.getElementById("circlebanner");b.hidden=false;document.querySelectorAll("[data-circle-label]").forEach(function(l){l.textContent=d.label;});draw();}
-    else{try{localStorage.removeItem("hearthCircle");}catch(e){}}
-  }).catch(function(){});}
-
   // ---------- how many dinners are left ----------
-  if(!closed){
-    fetch(API+"/christmas/capacity").then(function(r){return r.json();}).then(function(d){
+  function capacity(){
+    fetch(API+"/christmas/capacity"+(circle?"?t="+encodeURIComponent(circle):"")).then(function(r){return r.json();}).then(function(d){
       if(d.soldOut||d.closed){closeOrders();return;}
       if(d.almostFull){document.getElementById("almostfull").hidden=false;}
     }).catch(function(){});
   }
-  if(closed) closeOrders();
+  function reopenLate(){
+    closed=false;
+    document.getElementById("soldout").hidden=true;document.getElementById("ordersec").hidden=false;
+    document.querySelectorAll('[data-x="orderByLine"]').forEach(function(el){el.textContent="Inner Circle late orders: order by "+X.lateByText;});
+    document.querySelectorAll('[data-x="orderByText"]').forEach(function(el){el.textContent=X.lateByText;});
+    try{var sz=localStorage.getItem("hearthZip");if(sz){zi.value=sz;check(sz);zm.hidden=true;}}catch(e){}
+    capacity();draw();
+  }
+  if(tok&&(!closed||lateWindow)){fetch(API+"/circle?t="+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(d){
+    if(d.ok){circle=tok;circleInfo=d;try{localStorage.setItem("hearthCircle",tok);}catch(e){}
+      var b=document.getElementById("circlebanner");b.hidden=false;document.querySelectorAll("[data-circle-label]").forEach(function(l){l.textContent=d.label;});
+      if(lateWindow)reopenLate();else draw();}
+    else{try{localStorage.removeItem("hearthCircle");}catch(e){}if(closed)closeOrders();}
+  }).catch(function(){if(closed)closeOrders();});}
+
+  if(!closed) capacity();
+  if(closed&&!(tok&&lateWindow)) closeOrders();
+  else if(closed){document.getElementById("ordersec").hidden=true;}
   try{var saved=localStorage.getItem("hearthZip");if(saved&&!closed){zi.value=saved;check(saved);zm.hidden=true;}}catch(e){}
   draw();
 })();
