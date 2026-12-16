@@ -93,7 +93,7 @@ This repository is **public**, so anyone can read it.
 ## Contact
 
 **Chef Jordan Rowlan**, Hearth Kitchen Co., LLC
-📞 [918-968-5002](tel:+19189685002) · ✉️ [jordansrowlan@gmail.com](mailto:jordansrowlan@gmail.com)
+📞 [918-968-5002](tel:+19189685002) · ✉️ [chefjordan@hearthkitchencompany.com](mailto:chefjordan@hearthkitchencompany.com)
 Serving the Tulsa Metro area
 
 © 2026 Hearth Kitchen Co., LLC. All rights reserved.

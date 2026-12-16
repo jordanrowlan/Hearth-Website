@@ -258,7 +258,7 @@ Required: full name, phone, email, delivery address (street, city, ZIP). Optiona
 
 - **Name:** Jordan Rowlan, Owner & Chef
 - **Phone:** 918-968-5002
-- **Email:** jordansrowlan@gmail.com (a hello@hearthkitchenco.com address may replace it later — **TBD**)
+- **Email:** chefjordan@hearthkitchencompany.com (Google Workspace; hello@ is an alias)
 - **TikTok:** Hearth Kitchen Co. — handle **TBD** (suggested @hearthkitchenco)
 - **Instagram:** **TBD**
 - **Business:** Hearth Kitchen Co., LLC · Broken Arrow, Oklahoma · Serving the Tulsa Metro area
