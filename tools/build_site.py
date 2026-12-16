@@ -19,7 +19,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">')
 LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Hearth Kitchen Co.",'
       '"legalName":"Hearth Kitchen Co., LLC","description":"Personal chef and in-home meal preparation serving the Tulsa Metro area.",'
-      '"telephone":"+1-918-968-5002","email":"jordansrowlan@gmail.com","founder":{"@type":"Person","name":"Jordan Rowlan","jobTitle":"Owner and Chef"},'
+      '"telephone":"+1-918-968-5002","email":"chefjordan@hearthkitchencompany.com","founder":{"@type":"Person","name":"Jordan Rowlan","jobTitle":"Owner and Chef"},'
       '"areaServed":{"@type":"Place","name":"Tulsa Metro area, Oklahoma"},"address":{"@type":"PostalAddress","addressLocality":"Broken Arrow","addressRegion":"OK","addressCountry":"US"},'
       '"servesCuisine":"Global, seasonal, home-cooked","slogan":"Nourishing your body starts with how you treat your food."}</script>')
 
@@ -55,7 +55,7 @@ def page(fname, title, desc, body, current, extra_js=""):
   <div class="wrap">
     <div class="tagline">Nourishing your body starts with how you treat your food.</div>
     <div>Serving the Tulsa Metro area</div>
-    <div><a href="mailto:jordansrowlan@gmail.com">jordansrowlan@gmail.com</a> &middot; <a href="tel:+19189685002">918-968-5002</a></div>
+    <div><a href="mailto:chefjordan@hearthkitchencompany.com">chefjordan@hearthkitchencompany.com</a> &middot; <a href="tel:+19189685002">918-968-5002</a></div>
     <div class="social" data-social></div>
     <small><a href="pay.html">Pay an invoice</a> &middot; <a href="policies.html">Policies</a> &middot; &copy; <span data-year>2026</span> Hearth Kitchen Co., LLC</small>
   </div>
@@ -432,7 +432,7 @@ contact = '''
     <button class="btn" type="submit">Send</button>
     <p class="formmsg" hidden role="status"></p>
   </form>
-  <p class="formnote">Prefer to talk? Text or call 918-968-5002, or email jordansrowlan@gmail.com.</p>
+  <p class="formnote">Prefer to talk? Text or call 918-968-5002, or email chefjordan@hearthkitchencompany.com.</p>
 </section>
 '''
 page("contact.html", "Contact | Hearth Kitchen Co.",

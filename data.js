@@ -8,7 +8,7 @@ var HEARTH = {
   contact: {
     name: "Jordan Rowlan",
     phone: "918-968-5002",
-    email: "jordansrowlan@gmail.com",
+    email: "chefjordan@hearthkitchencompany.com",
     area: "Tulsa Metro area",
     // Social handles (no @). Leave "" to hide a link.
     tiktok: "hearthkitchenco",

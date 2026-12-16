@@ -28,7 +28,7 @@ document.querySelectorAll("form[data-formspree]").forEach(function (form) {
         show(form.dataset.thanks || "Thank you! I'll be in touch within two days. With love, Jordan.", true);
       })
       .catch(function () {
-        show("That didn't go through. Please try again, or text me at 918-968-5002 or email jordansrowlan@gmail.com.", false);
+        show("That didn't go through. Please try again, or text me at 918-968-5002 or email chefjordan@hearthkitchencompany.com.", false);
       })
       .then(function () {
         if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
