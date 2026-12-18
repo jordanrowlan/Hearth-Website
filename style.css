@@ -147,6 +147,14 @@ textarea{min-height:110px;resize:vertical}
 .announce{display:block;text-align:center;background:var(--dark);color:var(--on-dark);text-decoration:none;font-size:.92rem;
   padding:10px max(16px,env(safe-area-inset-left,0px));margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
 .announce a{color:inherit;text-decoration:none}.announce a:hover{text-decoration:underline}.announce [hidden]{display:none}
+/* Fresh Start promo: bold, can't-miss banner */
+.announce:has(.fs-promo:not([hidden])){background:var(--terracotta);color:#FBF7F1;padding-block:14px;font-size:1.02rem}
+.fs-promo{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;line-height:1.35}
+.fs-promo b{font-family:var(--display);font-weight:400;font-size:1.35em;letter-spacing:.01em}
+.fs-new{background:var(--gold);color:#2A2208;font-weight:800;font-size:.78em;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.fs-cta{background:#FBF7F1;color:var(--terracotta);font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.announce a.fs-promo:hover{text-decoration:none}.announce a.fs-promo:hover .fs-cta{background:var(--gold);color:#2A2208}
+@media (max-width:600px){.fs-text{flex-basis:100%;font-size:.92em}}
 
 /* Phones: keep the menu on one line and bring the name up on the first screen */
 @media (max-width:560px){
