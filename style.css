@@ -339,10 +339,11 @@ body{background-image:var(--grain);background-repeat:repeat}
 .photo-row.short img{height:180px}
 .photo-row.tall{width:100%;max-width:780px;justify-self:center}
 .photo-row.tall img{height:auto;aspect-ratio:4/5}
+.photo-row.whole img{height:auto;aspect-ratio:3/4}
 .photo-row figcaption,.photo-row .photo-note{font-size:.85rem;color:var(--muted);margin:6px 0 0;text-align:center}
 .photo-row .photo-note{grid-column:1/-1;margin-top:0}
 .quiz-photos{max-width:460px}
-@media (max-width:560px){.photo-row img{height:170px}.photo-row.tall img{height:auto}.photo-row.short img{height:120px}.photo-row.three{gap:8px}}
+@media (max-width:560px){.photo-row img{height:170px}.photo-row.tall img,.photo-row.whole img{height:auto}.photo-row.short img{height:120px}.photo-row.three{gap:8px}}
 .hero-contact{margin:4px 0 0;font-size:.95rem;color:var(--muted)}
 .policies h2{margin-top:18px}
 .policy-list{margin:0;padding-left:1.2em;display:grid;gap:8px}
