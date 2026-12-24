@@ -370,3 +370,4 @@ body{background-image:var(--grain);background-repeat:repeat}
 .story-head h1{font-size:clamp(2.1rem,4.2vw,3.1rem);line-height:1.12;margin:.2em 0 .1em}
 .story-head .sprig{display:block;width:150px;margin:6px auto 4px}
 .story-head .tagline{margin:0}
+
