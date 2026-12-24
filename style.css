@@ -371,3 +371,10 @@ body{background-image:var(--grain);background-repeat:repeat}
 .story-head .sprig{display:block;width:150px;margin:6px auto 4px}
 .story-head .tagline{margin:0}
 
+
+.story-head .lede{margin:10px auto 0}
+.rainbow-photo img{max-width:100%;aspect-ratio:16/7;object-fit:cover}
+.gift-split{max-width:880px;margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px;padding:36px 44px}
+.gift-split .gp-email{max-width:300px}
+@media (max-width:780px){.gift-split{grid-template-columns:1fr;padding:28px 22px}}
+.dark .btn.ghost{color:var(--on-dark);box-shadow:inset 0 0 0 1.5px var(--on-dark)}
