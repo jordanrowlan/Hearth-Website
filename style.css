@@ -365,3 +365,8 @@ body{background-image:var(--grain);background-repeat:repeat}
 .gift-peek .gp-email{margin-top:12px}
 @media (min-width:781px){.gift-peek>summary{display:none}}
 .rainbow-photo{margin:4px 0}.rainbow-photo img{display:block;width:100%;max-width:520px;height:auto;border-radius:18px}
+
+.story-head{text-align:center;max-width:780px;margin:0 auto 4px}
+.story-head h1{font-size:clamp(2.1rem,4.2vw,3.1rem);line-height:1.12;margin:.2em 0 .1em}
+.story-head .sprig{display:block;width:150px;margin:6px auto 4px}
+.story-head .tagline{margin:0}
