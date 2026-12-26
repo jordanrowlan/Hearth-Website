@@ -58,6 +58,11 @@ var HEARTH = {
     shotSize: "Cold-pressed juice shot, 2 fl oz."
   },
 
+  // ---------------- NEW YEAR'S EVE 2026 ----------------
+  newYears: {
+    orderBy: "2026-12-28T23:59:59-06:00"    // orders close at the end of Monday, Dec 28 (Central time)
+  },
+
   // ---------------- CHRISTMAS 2026 ----------------
   christmas: {
     orderBy: "2026-12-12T23:59:59-06:00",   // orders close at the end of Saturday, Dec 12 (Central time)

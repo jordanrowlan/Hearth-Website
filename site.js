@@ -13,6 +13,10 @@
     var fsOver = new Date() > new Date(HEARTH.freshStart.closeBy);
     document.querySelectorAll('[data-until="freshstart"]').forEach(function (el) { el.hidden = fsOver; });
   }
+  if (window.HEARTH && HEARTH.newYears && HEARTH.newYears.orderBy) {
+    var nyeOver = new Date() > new Date(HEARTH.newYears.orderBy);
+    document.querySelectorAll('[data-until="nye"]').forEach(function (el) { el.hidden = nyeOver; });
+  }
   var ann = document.querySelector(".announce");
   if (ann && !ann.querySelector("a:not([hidden])")) ann.hidden = true;
 
