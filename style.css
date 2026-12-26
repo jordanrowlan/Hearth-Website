@@ -502,3 +502,7 @@ body{background-image:var(--grain);background-repeat:repeat}
 .nye-promo-cta{border:1px solid #C98C7A;color:#E2AE9C;border-radius:999px;padding:4px 14px;font-size:.88rem;font-weight:600}
 .announce a.nye-promo:hover{text-decoration:none}.announce a.nye-promo:hover .nye-promo-cta{background:#C98C7A;color:#141414}
 @media (max-width:640px){.nye-promo-t{display:none}.announce a.nye-promo{font-size:.85rem}}
+.nye2-photo{max-width:440px;justify-self:center;width:100%}
+
+.nye2 .nye2-photo img{aspect-ratio:1/1;border-radius:10px;box-shadow:0 0 0 1px rgba(201,140,122,.6),0 0 0 8px #141414,0 0 0 9px rgba(201,140,122,.35)}
+.nye2 .nye2-photo figcaption{text-align:center;margin-top:18px}
