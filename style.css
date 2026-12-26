@@ -388,3 +388,14 @@ body{background-image:var(--grain);background-repeat:repeat}
 .nye-courses dt{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .nye-courses dd{margin:0;font-family:var(--display);font-size:clamp(1.12rem,2.2vw,1.3rem);color:var(--head);line-height:1.45}
 .nye-finish{margin:0;font-style:italic;color:var(--muted)}
+.nye-spark{color:var(--gold);text-align:center;font-size:1.1rem;letter-spacing:.6em;margin:-6px 0 -4px}
+.nye-facts{list-style:none;padding:0;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;font-size:.92rem;letter-spacing:.04em;color:var(--muted)}
+.nye-facts li{padding:0 14px}.nye-facts li+li{border-left:1px solid var(--gold)}
+.nye-buy{text-align:center}
+.nye-price{margin:0 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4}.nye-price b{font-family:var(--display);font-size:1.9rem;color:var(--head);font-weight:400}.nye-price span{color:var(--muted);font-size:.92rem}
+.nye-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin-inline:auto;width:100%}
+.nye-photos figure{margin:0}.nye-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}
+.nye-pair{margin:0;font-size:.9rem;color:var(--muted);font-style:italic}
+.nye-allergy{margin:0;font-size:.78rem;line-height:1.5;color:var(--muted);max-width:520px;margin-inline:auto}
+@media (max-width:560px){.nye-facts li{padding:0 10px;font-size:.85rem}.nye-photos{gap:8px}.nye-photos img{border-radius:12px}}
+@media (max-width:560px){.nye-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 0;max-width:360px}.nye-facts li{border-left:0!important;text-align:center}.nye-facts li:nth-child(even){border-left:1px solid var(--gold)!important}}
