@@ -446,7 +446,7 @@ body{background-image:var(--grain);background-repeat:repeat}
 .nye2-btn{background:#1b1914!important;color:var(--champ)!important;box-shadow:inset 0 0 0 1px var(--gold2)!important;padding-inline:30px}
 .nye2-link{color:#7a5d26;text-decoration:none;border-bottom:1px solid var(--gold2);padding-bottom:2px;font-weight:500}
 .nye2-photo{margin:0}
-.nye2-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(176,138,69,.5),14px 14px 0 -1px #1b1914,14px 14px 0 0 var(--gold2)}
+.nye2-photo img{width:100%;aspect-ratio:1100/1004;object-fit:cover;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(176,138,69,.5),14px 14px 0 -1px #1b1914,14px 14px 0 0 var(--gold2)}
 .nye2-photo figcaption{margin-top:24px;font-size:.84rem;font-style:italic;color:var(--muted);text-align:right}
 .nye2-menu{background:radial-gradient(ellipse at 50% -10%,#3a3222 0%,#1b1914 60%,#12110d 100%);color:#EDE3CF;border-radius:6px;padding:56px clamp(22px,6vw,80px);display:grid;gap:18px;text-align:center;box-shadow:inset 0 0 0 10px #1b1914,inset 0 0 0 11px var(--gold2)}
 .nye2-menu .nye-kicker{color:var(--champ)}
@@ -487,3 +487,8 @@ body{background-image:var(--grain);background-repeat:repeat}
 .nye-feature h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#E2AE9C}
 .nye-feature .label{color:#C98C7A}
 .nye-feature .btn{background:#C98C7A;color:#141414}
+/* feature cards with a photo */
+.feature.has-photo{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+.feature.has-photo .feature-photo{margin:0;align-self:stretch}
+.feature.has-photo .feature-photo img{width:100%;height:100%;min-height:240px;max-height:340px;object-fit:cover;border-radius:14px;display:block}
+@media (max-width:760px){.feature.has-photo{grid-template-columns:1fr;gap:22px}.feature.has-photo .feature-photo{order:-1}.feature.has-photo .feature-photo img{max-height:240px}}
