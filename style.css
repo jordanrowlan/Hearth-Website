@@ -492,3 +492,13 @@ body{background-image:var(--grain);background-repeat:repeat}
 .feature.has-photo .feature-photo{margin:0;align-self:stretch}
 .feature.has-photo .feature-photo img{width:100%;height:100%;min-height:240px;max-height:340px;object-fit:cover;border-radius:14px;display:block}
 @media (max-width:760px){.feature.has-photo{grid-template-columns:1fr;gap:22px}.feature.has-photo .feature-photo{order:-1}.feature.has-photo .feature-photo img{max-height:240px}}
+/* NYE promo strip in the announce bar */
+.announce{overflow:hidden}
+.announce a.nye-promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#141414;color:#EDE6DA;margin:-14px -100vw 14px;padding:12px 100vw;font-size:.95rem;text-decoration:none}
+.announce:not(:has(.fs-promo:not([hidden]))) a.nye-promo{margin:-10px -100vw 10px}
+.announce a.nye-promo:last-child{margin-bottom:-14px}
+.nye-promo-k{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#C98C7A}
+.nye-promo b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:#E2AE9C}
+.nye-promo-cta{border:1px solid #C98C7A;color:#E2AE9C;border-radius:999px;padding:4px 14px;font-size:.88rem;font-weight:600}
+.announce a.nye-promo:hover{text-decoration:none}.announce a.nye-promo:hover .nye-promo-cta{background:#C98C7A;color:#141414}
+@media (max-width:640px){.nye-promo-t{display:none}.announce a.nye-promo{font-size:.85rem}}
