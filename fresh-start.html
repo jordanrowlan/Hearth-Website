@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fresh Start | Hearth Kitchen Co.</title>
-<meta name="description" content="Fresh Start for January 2027: a Kitchen Reset and four weeks of morning shots delivered across the Tulsa Metro. $895, sales tax included. Only 6 spots.">
+<meta name="description" content="Fresh Start for January 2027: a Kitchen Reset and four weeks of morning shots delivered across the Tulsa Metro. $895, sales tax included. Only 4 spots.">
 <meta name="theme-color" content="#914117">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">
@@ -25,9 +25,9 @@
     <div class="label">January 2027</div>
     <h1>Fresh Start</h1>
   </div>
-  <p class="lede" style="text-align:center;margin-left:auto;margin-right:auto">A new kitchen and a new morning ritual for the new year. Only 6 spots, all beginning the week of January 4. Sales close December 31.</p>
+  <p class="lede" style="text-align:center;margin-left:auto;margin-right:auto">A new kitchen and a new morning ritual for the new year. Only 4 spots, all beginning the week of January 4. Sales close December 31.</p>
   <figure class="rainbow-photo"><img src="images/rainbow-shots.jpg" width="1400" height="933" alt="Four Hearth shots in glass bottles in a row: Ruby Red, Carrot and Orange, Green and Indigo." fetchpriority="high"></figure>
-  <div id="fs-almost" class="circle" hidden><b>Only a few spots left.</b> Fresh Start is limited to six homes.</div>
+  <div id="fs-almost" class="circle" hidden><b>Only a few spots left.</b> Fresh Start is limited to four homes.</div>
   <div id="fs-full" class="circle" hidden><b id="fs-full-msg">Fresh Start is full for January. Thank you!</b> A Kitchen Reset on its own can be booked anytime. <a href="contact.html">Get in touch</a></div>
   <div id="fs-buy" class="panel stack">
     <div><div class="price-big">$895</div><div class="hint">sales tax included</div></div>
@@ -56,7 +56,7 @@
 <section class="stack" style="margin-top:40px">
   <h2>How it works</h2>
   <ol class="steps">
-    <li>Choose your Kitchen Reset day at checkout: Monday Jan 4, Wednesday Jan 6, Thursday Jan 7 or Friday Jan 8.</li>
+    <li>Choose your Kitchen Reset day at checkout: Monday Jan 4, Thursday Jan 7 or Friday Jan 8.</li>
     <li>Tell me about your household, your favorites and any allergies in a short form after checkout.</li>
     <li>On your Reset day, I reset your kitchen and bring your first shots.</li>
     <li>Fresh shots arrive every Monday and Thursday through January 28, with a new color each week: Ruby Red, Carrot &amp; Orange, Green, then Indigo.</li>
@@ -132,7 +132,7 @@
   fill();
   fetch(API+"/fresh/capacity").then(function(r){return r.json();}).then(function(d){
     if(d.closed||d.soldOut){if(d.closed&&!d.soldOut)$("fs-full-msg").textContent="Sales are closed for January. Thank you!";full();return;}
-    if(Array.isArray(d.open)){open=d.open;fill();}
+    if(Array.isArray(d.open)){open=d.open;fill();if(!F.days.some(function(x){return open.indexOf(x.key)>-1;})){full();return;}}
     if(d.almostFull)$("fs-almost").hidden=false;
   }).catch(function(){});
   function err(t){$("fs-err").textContent=t;$("fs-err").hidden=!t;}

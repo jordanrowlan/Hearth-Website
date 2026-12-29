@@ -36,12 +36,10 @@ var HEARTH = {
     price: 895,
     closeBy: "2026-12-31T23:59:59-06:00",   // sales close (Central time); the homepage banner hides after this
     checkoutApi: "https://hearth-checkout.jordansrowlan.workers.dev",
-    // Reset days (the checkout service has the same list). Each day takes one booking.
+    // Reset days (the checkout service also lists wed6am/wed6pm; Wednesday Jan 6 is held for a weekly client, so it is left out here). Each day takes one booking.
     days: [
       { key: "mon4am", label: "Monday, January 4, morning" },
       { key: "mon4pm", label: "Monday, January 4, afternoon" },
-      { key: "wed6am", label: "Wednesday, January 6, morning" },
-      { key: "wed6pm", label: "Wednesday, January 6, afternoon" },
       { key: "thu7", label: "Thursday, January 7" },
       { key: "fri8", label: "Friday, January 8" }
     ],
