@@ -26,7 +26,7 @@ LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@typ
 def page(fname, title, desc, body, current, extra_js=""):
     cur = ' aria-current="page"'
     nav = "".join('<li><a href="%s"%s>%s</a></li>' % (h, cur if h == current else "", t) for h, t in NAV)
-    ANNOUNCE = '<div class="announce"><a data-until="christmas" href="holiday.html"><b>Christmas dinners</b>: order by Sat, Dec 12</a><span data-until="christmas" class="sep"> &middot; </span><a data-until="freshstart" href="fresh-start.html"><b>New: Fresh Start</b> for January &rarr;</a></div>\n' if fname == "index.html" else ""
+    ANNOUNCE = '<div class="announce"><a data-until="christmas" href="holiday.html"><b>Christmas dinners</b>: order by Sat, Dec 12</a><span data-until="christmas" class="sep"> &middot; </span><a data-until="freshstart" href="fresh-start.html"><b>New: Fresh Start</b> for January &rarr;</a><a data-after="freshstart" href="quiz.html" hidden><b>Start 2027 nourished</b> &mdash; Find your Hearth plan &rarr;</a></div>\n' if fname == "index.html" else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>

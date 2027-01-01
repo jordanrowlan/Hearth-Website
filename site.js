@@ -3,7 +3,7 @@
 (function () {
   var C = HEARTH.contact;
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
-  // Seasonal swaps: [data-until="christmas"] shows until Christmas orders close, [data-after="christmas"] after.
+  // Seasonal swaps: [data-until="x"] shows until that offer closes, [data-after="x"] after (christmas, freshstart).
   if (window.HEARTH && HEARTH.christmas && HEARTH.christmas.orderBy) {
     var xmasOver = new Date() > new Date(HEARTH.christmas.orderBy);
     document.querySelectorAll('[data-until="christmas"]').forEach(function (el) { el.hidden = xmasOver; });
@@ -12,6 +12,7 @@
   if (window.HEARTH && HEARTH.freshStart && HEARTH.freshStart.closeBy) {
     var fsOver = new Date() > new Date(HEARTH.freshStart.closeBy);
     document.querySelectorAll('[data-until="freshstart"]').forEach(function (el) { el.hidden = fsOver; });
+    document.querySelectorAll('[data-after="freshstart"]').forEach(function (el) { el.hidden = !fsOver; });
   }
   if (window.HEARTH && HEARTH.newYears && HEARTH.newYears.orderBy) {
     var nyeOver = new Date() > new Date(HEARTH.newYears.orderBy);
