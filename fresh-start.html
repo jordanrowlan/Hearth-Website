@@ -25,7 +25,7 @@
     <div class="label">January 2027</div>
     <h1>Fresh Start</h1>
   </div>
-  <p class="lede" style="text-align:center;margin-left:auto;margin-right:auto">A new kitchen and a new morning ritual for the new year. <span data-until="freshstart">Only 4 spots, all beginning the week of January 4. Sales close December 31.</span><span data-after="freshstart" hidden>Fresh Start for January 2027 is now closed.</span></p>
+  <p class="lede" style="text-align:center;margin-left:auto;margin-right:auto">A new kitchen and a new morning ritual for the new year. <span data-until="freshstart">Only 4 spots, all beginning the week of January 4. Sales close Sunday, January 3.</span><span data-after="freshstart" hidden>Fresh Start for January 2027 is now closed.</span></p>
   <figure class="rainbow-photo"><img src="images/rainbow-shots.jpg" width="1400" height="933" alt="Four Hearth shots in glass bottles in a row: Ruby Red, Carrot and Orange, Green and Indigo." fetchpriority="high"></figure>
   <div id="fs-almost" class="circle" hidden><b>Only a few spots left.</b> Fresh Start is limited to four homes.</div>
   <div id="fs-full" class="circle" hidden><b id="fs-full-msg">Fresh Start is full for January. Thank you!</b> A Kitchen Reset on its own can be booked anytime. <a href="contact.html">Get in touch</a></div>
@@ -126,7 +126,9 @@
   // Sales close at freshStart.closeBy (data.js), even if the checkout service can't be reached.
   if(F.closeBy&&new Date()>new Date(F.closeBy)){$("fs-full-msg").textContent="Sales are closed for January. Thank you!";$("fs-buy").hidden=true;$("fs-almost").hidden=true;$("fs-full").hidden=false;return;}
   if(!P.regNo){$("fs-form").hidden=true;$("fs-soon").hidden=false;return;}
-  var open=F.days.map(function(d){return d.key;});
+  // Drop any Reset day whose bookBy has passed (Monday needs a day to shop), then let the checkout service narrow it further.
+  var now=new Date();
+  var open=F.days.filter(function(d){return !d.bookBy||now<=new Date(d.bookBy);}).map(function(d){return d.key;});
   function fill(){
     $("fs-day").innerHTML='<option value="">Choose a day</option>'+F.days.filter(function(d){return open.indexOf(d.key)>-1;}).map(function(d){return '<option value="'+d.key+'">'+esc(d.label)+'</option>';}).join("");
   }
@@ -134,7 +136,7 @@
   fill();
   fetch(API+"/fresh/capacity").then(function(r){return r.json();}).then(function(d){
     if(d.closed||d.soldOut){if(d.closed&&!d.soldOut)$("fs-full-msg").textContent="Sales are closed for January. Thank you!";full();return;}
-    if(Array.isArray(d.open)){open=d.open;fill();if(!F.days.some(function(x){return open.indexOf(x.key)>-1;})){full();return;}}
+    if(Array.isArray(d.open)){open=open.filter(function(k){return d.open.indexOf(k)>-1;});fill();if(!F.days.some(function(x){return open.indexOf(x.key)>-1;})){full();return;}}
     if(d.almostFull)$("fs-almost").hidden=false;
   }).catch(function(){});
   function err(t){$("fs-err").textContent=t;$("fs-err").hidden=!t;}
