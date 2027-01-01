@@ -26,6 +26,7 @@
     <h1>Give the gift of a Hearth kitchen</h1>
   </div>
   <p class="lede" style="text-align:center;margin-left:auto;margin-right:auto">A gift card for $100, $250 or $500, good toward any Hearth service, or a full Kitchen Reset. It's emailed to them right after you pay, with a copy to you, and it never expires.</p>
+  <ul class="wrapped-perks gift-perks"><li><b>Arrives right away</b>Emailed the moment you pay</li><li><b>Never expires</b>They use it whenever life gets busy</li><li><b>Ready to print</b>A keepsake card they can print at home</li></ul>
 </section>
 
 <section class="gift-layout">
@@ -102,7 +103,7 @@
 (function(){
   var G=HEARTH.gifts, API=G.checkoutApi||"", pick="g250";
   var $=function(id){return document.getElementById(id);};
-  $("resetwords").textContent=G.resetWords;
+  $("resetwords").textContent=G.resetWords.charAt(0).toLowerCase()+G.resetWords.slice(1);
   var q=new URLSearchParams(location.search).get("gift"); if(q&&G.cards.some(function(c){return c.key===q;}))pick=q;
   $("giftopts").innerHTML=G.cards.map(function(c){
     return '<label class="gift-opt"><input type="radio" name="kind" value="'+c.key+'"'+(c.key===pick?' checked':'')+'><span class="go-amt">'+(c.key==="reset"?"Kitchen Reset gift":c.label)+'</span>'+
